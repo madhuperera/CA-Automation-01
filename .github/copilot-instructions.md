@@ -54,6 +54,7 @@ Each policy is a standalone PowerShell script that:
 1. Defines policy parameters (name, state, conditions)
 2. **Resolves group/location IDs** by querying Microsoft Graph (not hardcoded)
 3. Calls `Deploy-CAPolicy` (`scripts/deployment_helpers.ps1`), which creates the policy if it is missing, updates it only while it is in report-only mode, and skips a policy that is switched on or off
+   - When a policy's display name is changed, keep the old name in `-PreviousDisplayNames` so tenants that still have the old name are updated or skipped and never given a second policy (see CA209)
 
 **State Pattern**: Policies use `"enabledForReportingButNotEnforced"` (audit mode) before enforcement.
 

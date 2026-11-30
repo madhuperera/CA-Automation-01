@@ -361,6 +361,7 @@ The deployment is safe to run again against a tenant that has already been deplo
 | Conditional Access policy | Does not exist | Created from the repository definition |
 | Conditional Access policy | Exists in report-only mode | Updated from the repository definition |
 | Conditional Access policy | Exists and is switched on or off | Skipped. The policy is never modified |
+| Conditional Access policy | Renamed in the repository and still under its old name in the tenant | Treated as the same policy: updated (and renamed) if it is in report-only mode, otherwise skipped. A second policy is never created |
 | Authentication strength | Exists with the same name | Skipped |
 | Authentication context | Id or name already in use | Skipped |
 | Named location | Exists with the same name | Skipped |
@@ -595,7 +596,7 @@ The script does not connect to Microsoft Graph and makes no changes to any tenan
 | CA206 | `CA206-AllApps:RequireMFA-For:Internals-When:AnyNetwork` | Requires MFA for internal users | [ReadMe](data/ca_policies/CA206/ReadMe.md) |
 | CA207 | `CA207-AllApps:RequirePasswordless-For:Internals-When:AnyNetwork` | Requires passwordless authentication | [ReadMe](data/ca_policies/CA207/ReadMe.md) |
 | CA208 | `CA208-O365:RequireManagedDevice-For:Internals-When:OnWindowsDevices` | Blocks non-company Windows devices from Office 365 | [ReadMe](data/ca_policies/CA208/ReadMe.md) |
-| CA209 | `CA209-DeviceEnrollment:RequireMFA-For:Internals-When:OutsideOfOffice` | Requires MFA for device registration from all network locations | [ReadMe](data/ca_policies/CA209/ReadMe.md) |
+| CA209 | `CA209-EntraJoin:RequireMFA-For:Internals-When:AnyNetwork` | Requires MFA to register or join a device in Microsoft Entra ID | [ReadMe](data/ca_policies/CA209/ReadMe.md) |
 | CA210 | `CA210-AllApps:RequireMFA-For:Internals-When:RiskySignIn:Low` | Requires MFA for low sign-in risk | [ReadMe](data/ca_policies/CA210/ReadMe.md) |
 | CA211 | `CA211-AllApps:RequireMFA+EverySignIn-For:Internals-When:RiskySignIn:Medium` | Requires MFA and every-time reauthentication for medium sign-in risk | [ReadMe](data/ca_policies/CA211/ReadMe.md) |
 | CA212 | `CA212-AllApps:Block-For:Internals-When:RiskySignIn:High` | Blocks high-risk sign-ins | [ReadMe](data/ca_policies/CA212/ReadMe.md) |

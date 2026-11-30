@@ -4,7 +4,13 @@
 . (Join-Path $PSScriptRoot "..\..\..\scripts\deployment_helpers.ps1")
 
 $PolicyID = "CA209"
-$DisplayName = "$PolicyID-DeviceEnrollment:RequireMFA-For:Internals-When:OutsideOfOffice"
+$DisplayName = "$PolicyID-EntraJoin:RequireMFA-For:Internals-When:AnyNetwork"
+
+# The policy was renamed. The old name is kept here so that a tenant that still has the policy
+# under it is updated or skipped, and never given a second policy (see scripts/deployment_helpers.ps1).
+$PreviousDisplayNames = @(
+    "$PolicyID-DeviceEnrollment:RequireMFA-For:Internals-When:OutsideOfOffice"
+)
 $State = "enabledForReportingButNotEnforced"
 $ExcludedGroups = 
 @(
@@ -54,10 +60,6 @@ $params =
                 @{
                         includeUserActions = $IncludedUserActions
                 }
-                locations =
-                @{
-                    includeLocations = "All"
-                }
                 users = 
                 @{
                         includeUsers = "All"
@@ -82,4 +84,4 @@ $params =
 
 
 # Create, update or skip the policy (see scripts/deployment_helpers.ps1 for the rules)
-Deploy-CAPolicy -DisplayName $DisplayName -Params $params
+Deploy-CAPolicy -DisplayName $DisplayName -Params $params -PreviousDisplayNames $PreviousDisplayNames
