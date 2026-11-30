@@ -13,7 +13,7 @@
 
 ## Business Objective
 
-Require multi-factor authentication for B2B collaboration guest users accessing any application. The script intends to exclude trusted countries from this requirement, but a variable naming issue in the creation script means the location exclusion does not take effect — MFA is applied from all locations as scripted.
+Require multi-factor authentication for B2B collaboration guest users accessing any application, from any network. The policy has no conditions: there is no location, device, or client app exception.
 
 ## Security Rationale
 
@@ -39,10 +39,7 @@ Require multi-factor authentication for B2B collaboration guest users accessing 
 - **Client App Types**: All
 
 ### Locations
-- **Included**: All locations
-- **Excluded**: Not applied — the script initialises `$ExcludedLocationIds = @()` and the location loop appends to `$LocationIds` (a different variable). The policy params reference `excludeLocations = $ExcludedLocationIds`, which remains empty. The CL002 location exclusion does not take effect as scripted.
-
-**Note**: The intended behaviour (exclude CL002 trusted countries) is not achieved by the creation script as written. MFA is required for B2B collaboration guests from all locations.
+- Not configured (applies from any network, including the trusted countries)
 
 ---
 
@@ -57,20 +54,26 @@ Require multi-factor authentication for B2B collaboration guest users accessing 
 
 ## User Impact
 - B2B collaboration guests must complete MFA when accessing resources from any location
-- The CL002 location exclusion does not take effect in the current script (see Locations note above)
 - Setup: Guest users must register an MFA method (10–20 minutes)
 
 ---
 
 ## Dependent Resources
 
-None. The CL002 location exclusion is referenced in the script but does not take effect due to a variable naming issue — the deployed policy does not exclude any named location.
+None. The policy does not use a named location.
+
+---
+
+## Relationship to Other Policies
+
+- **CA301** blocks B2B collaboration guests outside the trusted countries (`CL002`). CA302 then requires MFA for every sign-in that is not blocked, including sign-ins from inside the trusted countries.
 
 ---
 
 ## Testing Checklist
 
-- [ ] B2B guests are prompted for MFA on sign-in from any location
+- [ ] B2B guests are prompted for MFA on sign-in from any location, including the trusted countries
+- [ ] The deployed policy shows no location condition
 - [ ] Break-glass accounts excluded and functional
 
 ---
@@ -88,3 +91,4 @@ None. The CL002 location exclusion is referenced in the script but does not take
 | 1.0 | 2025-12-10 | Initial documentation |
 | 1.1 | 2026-03-27 | Corrected: policy requires MFA for B2B guests using builtInControls (not authentication strength) |
 | 1.2 | 2026-06-18 | Corrected: CL002 location exclusion does not take effect as scripted; policy applies MFA from all locations |
+| 1.3 | 2026-11-30 | Fixed: removed the unused location condition from the creation script. The policy has no conditions; the requirement (MFA from every location) is unchanged |

@@ -28,7 +28,7 @@ Named locations define geographic and network-based access conditions used by Co
 
 **Purpose**: Defines trusted countries for B2B collaboration guests. Only New Zealand allowed.
 
-**Used By**: CA301 (block B2B guests outside trusted countries), CA302 (require MFA for B2B guests — exempts guests in trusted countries)
+**Used By**: CA301 (block B2B guests outside trusted countries)
 
 ---
 
@@ -112,3 +112,4 @@ Named locations define geographic and network-based access conditions used by Co
 |---------|------|---------|
 | 1.0 | 2025-12-10 | Initial documentation |
 | 1.1 | 2026-06-21 | Added Used By references for CL002 (CA301, CA302), CL003 (CA303), and CL005 (CA202) |
+| 1.2 | 2026-11-30 | CL002 is used by CA301 only. CA302 has no location condition |
