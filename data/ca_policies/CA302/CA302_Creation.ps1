@@ -23,17 +23,7 @@ $ClientAppTypes = "all"
 $IncludedApplications = "All"
 
 # Locations
-$IncludedLocations = "All"
-$ExcludedLocations = @("CL002-CN-A-AllApps-B2BCollaborationGuests-TrustedCountries")
-$ExcludedLocationIds = @()
-foreach ($location in $ExcludedLocations)
-{
-    $locationId = Get-MgIdentityConditionalAccessNamedLocation -Filter "displayName eq '$location'" | Select-Object -ExpandProperty Id
-    if ($locationId -ne $null)
-    {
-        $LocationIds += $locationId
-    }
-}
+# None on purpose. MFA is required from every network, including the trusted countries.
 
 # Devices
 
@@ -83,11 +73,6 @@ $params =
                             }
                             guestOrExternalUserTypes = $IncludedGuestTypes
                         }
-                }
-                locations = 
-                @{
-                        includeLocations = $IncludedLocations
-                        excludeLocations = $ExcludedLocationIds
                 }
         }
         grantControls = 
