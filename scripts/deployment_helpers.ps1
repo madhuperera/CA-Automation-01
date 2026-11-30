@@ -7,6 +7,11 @@
 #   Policy does not exist in the tenant        -> Create from the repo definition
 #   Policy exists and is in report-only mode   -> Update from the repo definition
 #   Policy exists and is switched on or off    -> Skip. The policy is never modified.
+#
+# A policy that has been renamed in the repository passes its old names in -PreviousDisplayNames.
+# If the tenant still has it under an old name, the same rules apply to that policy: a report-only
+# policy is updated (which renames it), a policy that is switched on or off is skipped, and a second
+# policy is never created.
 
 function Add-DeploymentResult
 {
@@ -56,7 +61,12 @@ function Deploy-CAPolicy
         [string]$DisplayName,
 
         [Parameter(Mandatory = $true)]
-        [hashtable]$Params
+        [hashtable]$Params,
+
+        # Display names this policy was deployed under before it was renamed in the repository.
+        # A policy is matched by display name, so without this a renamed policy would be created
+        # as a second policy beside the old one.
+        [string[]]$PreviousDisplayNames = @()
     )
 
     $Type            = "Conditional Access Policy"
@@ -90,9 +100,34 @@ function Deploy-CAPolicy
         return
     }
 
+    # ---- Not found under the current name: look for it under a previous name ----
+    $FoundUnderName = $DisplayName
+    if ($Existing.Count -eq 0)
+    {
+        foreach ($PreviousName in $PreviousDisplayNames)
+        {
+            try
+            {
+                $Previous = @(Get-MgIdentityConditionalAccessPolicy -Filter "displayName eq '$PreviousName'" -ErrorAction Stop)
+            }
+            catch
+            {
+                Add-DeploymentResult -Type $Type -Name $DisplayName -Action "Failed" -Reason "Could not check for the policy under its previous name '$PreviousName': $($_.Exception.Message)"
+                return
+            }
+            if ($Previous.Count -gt 0)
+            {
+                $Existing       = $Previous
+                $FoundUnderName = $PreviousName
+                break
+            }
+        }
+    }
+    $WasRenamed = $FoundUnderName -ne $DisplayName
+
     if ($Existing.Count -gt 1)
     {
-        Add-DeploymentResult -Type $Type -Name $DisplayName -Action "Skipped" -Reason "$($Existing.Count) policies with this name exist in the tenant; none were changed"
+        Add-DeploymentResult -Type $Type -Name $DisplayName -Action "Skipped" -Reason "$($Existing.Count) policies named '$FoundUnderName' exist in the tenant; none were changed"
         return
     }
 
@@ -116,6 +151,11 @@ function Deploy-CAPolicy
 
     if ($CurrentState -ne $ReportOnlyState)
     {
+        if ($WasRenamed)
+        {
+            Add-DeploymentResult -Type $Type -Name $DisplayName -Action "Skipped" -Reason "The policy exists under its previous name '$FoundUnderName' and its state is '$CurrentState'; only report-only policies are updated. Rename it in the Microsoft Entra admin center. No second policy was created"
+            return
+        }
         Add-DeploymentResult -Type $Type -Name $DisplayName -Action "Skipped" -Reason "Existing policy state is '$CurrentState'; only report-only policies are updated"
         return
     }
@@ -124,7 +164,14 @@ function Deploy-CAPolicy
     try
     {
         Update-MgIdentityConditionalAccessPolicy -ConditionalAccessPolicyId $Existing[0].Id -BodyParameter $Params -ErrorAction Stop
-        Add-DeploymentResult -Type $Type -Name $DisplayName -Action "Updated" -Reason "Existing policy was in report-only mode"
+        if ($WasRenamed)
+        {
+            Add-DeploymentResult -Type $Type -Name $DisplayName -Action "Updated" -Reason "Existing policy was in report-only mode; renamed from '$FoundUnderName'"
+        }
+        else
+        {
+            Add-DeploymentResult -Type $Type -Name $DisplayName -Action "Updated" -Reason "Existing policy was in report-only mode"
+        }
     }
     catch
     {

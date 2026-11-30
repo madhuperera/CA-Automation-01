@@ -77,7 +77,7 @@ Named locations define geographic and network-based access conditions used by Co
 
 **Used By**: CA202 (require MFA for security info registration — exempts office IPs)
 
-**Note**: CA209 (device enrollment MFA) references office location in its display name but does not configure a location exclusion in its creation script. CL005 is not referenced by CA209.
+**Note**: CA209 (MFA to register or join a device) does not use this location. It applies from any network.
 
 ---
 

@@ -1,11 +1,12 @@
-# CA209 - Require MFA for Device Enrollment (All Locations)
+# CA209 - Require MFA to Register or Join a Device
 
 ## Policy Overview
 
 | Attribute | Value |
 |-----------|-------|
 | **Policy ID** | CA209 |
-| **Display Name** | CA209-DeviceEnrollment:RequireMFA-For:Internals-When:OutsideOfOffice |
+| **Display Name** | CA209-EntraJoin:RequireMFA-For:Internals-When:AnyNetwork |
+| **Previous Display Name** | CA209-DeviceEnrollment:RequireMFA-For:Internals-When:OutsideOfOffice (until version 1.4) |
 | **State** | Reporting Only (`enabledForReportingButNotEnforced`) |
 | **Category** | Identity Security - Device Registration |
 
@@ -13,13 +14,15 @@
 
 ## Business Objective
 
-Require internal users to complete MFA when registering (enrolling) a device. The display name indicates intent to scope this to outside-office scenarios, but the creation script does not configure a location exclusion — MFA is therefore required for device enrollment from any location.
+Require internal users to complete MFA when they register a device with Microsoft Entra ID or join a device to it, from any network. This is the step that gives a device an identity in the tenant.
+
+Enrolling a device into Microsoft Intune is a separate step and is covered by **CA220**.
 
 ## Security Rationale
 
 - **Threat Mitigated**: Unauthorized device registration using compromised credentials
 - **Attack Scenario**: Attacker with stolen user credentials registers their own device from an external location to maintain persistent access
-- **Control Type**: Preventive (requires MFA verification before device enrollment outside office)
+- **Control Type**: Preventive (requires MFA before a device is registered or joined)
 - **Risk Level**: Medium-High
 
 ---
@@ -34,13 +37,10 @@ Require internal users to complete MFA when registering (enrolling) a device. Th
   - Break-glass groups and policy exclusion group (`EID-SEC-U-A-CAP-CA209-Exclude`)
 
 ### User Actions
-- **Trigger**: `urn:user:registerdevice` (device registration/enrollment)
+- **Trigger**: `urn:user:registerdevice` (the "Register or join devices" user action)
 
 ### Locations
-- **Included**: All locations
-- **Excluded**: Not configured — the script does not define any location exclusion
-
-**Note**: Despite the display name containing `OutsideOfOffice`, the creation script (`CA209_Creation.ps1`) only sets `includeLocations = "All"` with no `excludeLocations` block. As scripted, MFA is required for device registration from all locations, including trusted office locations.
+- Not configured (applies from any network, including office locations)
 
 ---
 
@@ -54,21 +54,34 @@ Require internal users to complete MFA when registering (enrolling) a device. Th
 ---
 
 ## User Impact
-- MFA is required for device registration from any network location (no office exclusion is configured in the script)
-- Admin roles are excluded (handled by separate admin policies)
+- MFA is required to register or join a device from any network location
+- Admin roles are excluded. No admin policy covers device registration at present
 - Guest users are excluded
 
 ---
 
 ## Dependent Resources
 
-None. This policy does not reference any named location — no location exclusion is configured in the creation script.
+None. The policy does not use a named location.
+
+---
+
+## Renaming an Existing Policy
+
+This policy was previously named `CA209-DeviceEnrollment:RequireMFA-For:Internals-When:OutsideOfOffice`. The old name suggested Intune enrolment and an office exception; the policy has neither.
+
+The deployment looks for the policy under the old name as well as the new one, so a second policy is never created:
+
+- A policy that is still in report-only mode is updated on the next run, which renames it.
+- A policy that is switched on or off is never modified. The run report shows it as skipped. Rename it in the Microsoft Entra admin center to `CA209-EntraJoin:RequireMFA-For:Internals-When:AnyNetwork`.
+
+The exclusion group `EID-SEC-U-A-CAP-CA209-Exclude` is unchanged.
 
 ---
 
 ## Testing Checklist
 
-- [ ] Internal users are prompted for MFA when registering devices (from any location)
+- [ ] Internal users are prompted for MFA when registering or joining a device, from any location
 - [ ] Admin roles are excluded
 - [ ] Guest users are excluded
 - [ ] Break-glass accounts excluded and functional
@@ -98,3 +111,4 @@ None. This policy does not reference any named location — no location exclusio
 | 1.1 | 2026-03-27 | Corrected: policy is for device enrollment MFA outside office (not device compliance for all users) |
 | 1.2 | 2026-06-18 | Corrected: no location exclusion is configured in the creation script; policy applies from all locations |
 | 1.3 | 2026-11-15 | Added Related Policies section (CA220) |
+| 1.4 | 2026-11-30 | Renamed to `CA209-EntraJoin:RequireMFA-For:Internals-When:AnyNetwork`. Removed the redundant all-locations condition. The requirement is unchanged |
