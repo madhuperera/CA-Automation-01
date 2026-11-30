@@ -255,7 +255,7 @@ This repository supports two deployment modes.
 | Persona | Policies |
 |---|---|
 | Global | CA001, CA002, CA004, CA005 |
-| Admins | CA102, CA104, CA105, CA151, CA152 |
+| Admins | CA102, CA104, CA105, CA106, CA151, CA152 |
 | Internals | CA201, CA205, CA206, CA209, CA218, CA220 |
 | Guests & External | CA300, CA301, CA302, CA303, CA304, CA306, CA307 |
 
@@ -568,6 +568,7 @@ The script does not connect to Microsoft Graph and makes no changes to any tenan
 | CA103 | `CA103-AllApps:PhishingResistantMFA-For:Admins-When:AnyNetwork` | Requires phishing-resistant MFA for admins | [ReadMe](data/ca_policies/CA103/ReadMe.md) |
 | CA104 | `CA104-AllApps:SessionFrequency-For:Admins-When:AnyNetwork` | Enforces 4-hour sign-in frequency for admin sessions | [ReadMe](data/ca_policies/CA104/ReadMe.md) |
 | CA105 | `CA105-AllApps:Block-For:Admins-When:LegacyProtocols` | Blocks legacy authentication protocols for admins | [ReadMe](data/ca_policies/CA105/ReadMe.md) |
+| CA106 | `CA106-AllApps:Block-For:Admins-When:UnsupportedDeviceType` | Blocks unsupported device platforms for admins | [ReadMe](data/ca_policies/CA106/ReadMe.md) |
 | CA151 | `CA151-AllApps:AuthStrength-For:EmergencyBreakGlassAccount1-When:AnyNetwork` | Enforces authentication strength for break-glass account 1 | [ReadMe](data/ca_policies/CA151/ReadMe.md) |
 | CA152 | `CA152-AllApps:AuthStrength-For:EmergencyBreakGlassAccount2-When:AnyNetwork` | Enforces authentication strength for break-glass account 2 | [ReadMe](data/ca_policies/CA152/ReadMe.md) |
 
