@@ -34,7 +34,7 @@
             Body     = @(
                 "Once the policies are switched on:"
                 "- Staff are asked for MFA when they sign in (CA206). Older mail clients that use legacy protocols stop working (CA205). Sign-ins from an unsupported device type (CA201) or from outside the trusted countries (CA218) are blocked."
-                "- Administrators are asked for MFA (CA102), are asked to sign in again more often (CA104), and cannot use legacy protocols (CA105)."
+                "- Administrators are asked for MFA (CA102), are asked to sign in again more often (CA104), and cannot use legacy protocols (CA105) or an unsupported device type (CA106)."
                 "- Guests are asked for MFA (CA302) and are blocked outside the trusted countries (CA301)."
                 "- Service provider users are asked for MFA (CA304) and are blocked outside the trusted countries (CA303)."
                 "- Emergency accounts are not affected by any of the above. Each must use the strong sign-in method set for it (CA151, CA152)."

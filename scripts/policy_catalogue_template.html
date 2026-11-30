@@ -567,7 +567,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
 
     <section id="design-coverage" class="break">
       <h2>Control coverage</h2>
-      <p class="section-note">Which policies deliver each control to each persona. An empty cell means no policy in the selected tier applies that control to that persona.</p>
+      <p class="section-note">Which policies deliver each control to each persona. An empty cell means no policy in the selected tier applies that control to that persona. MFA is delivered either by the Require MFA control or by an authentication strength, so read those two rows together.</p>
       <div class="table-scroll"><table class="ref coverage"><thead id="coverage-head"></thead><tbody id="coverage-body"></tbody></table></div>
     </section>
 
@@ -1039,7 +1039,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
       var inCat = shown.filter(function (p) { return p.category === cat; });
       if (!inCat.length) { return; }
       body.appendChild(h("tr", { class: "group cat-" + slug(cat) },
-        h("td", { colspan: "7" }, cat, h("span", { class: "range", text: (CATEGORY_RANGE[cat] || "") + " · " + inCat.length + (inCat.length === 1 ? " policy" : " policies") }))));
+        h("td", { colspan: "7" }, cat, h("span", { class: "range", text: (CATEGORY_RANGE[cat] ? "reserved range " + CATEGORY_RANGE[cat] : "") + " · " + inCat.length + (inCat.length === 1 ? " policy" : " policies") }))));
       inCat.forEach(function (p, index) {
         var row = policyRow(p);
         if (index % 2 === 1) { row.classList.add("alt"); }
@@ -1191,6 +1191,16 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     if (!list.length) { return h("span", { class: "muted", text: "No policies in this tier" }); }
     return h("div", { class: "pchips" }, list.map(function (p) { return pchip(p, !applies(p)); }));
   }
+  // Describes the policies actually in a list: "CA151, CA152", or "CA200 to CA222" when the numbers run
+  // without a gap. CATEGORY_RANGE is the range reserved for a category and is only shown labelled as such.
+  function policySpan(list) {
+    if (!list.length) { return "No policies in this tier"; }
+    var ids = list.map(function (p) { return p.id; }).sort();
+    var nums = ids.map(function (id) { return parseInt(id.replace(/\D/g, ""), 10); });
+    var contiguous = nums.every(function (n, i) { return i === 0 || n === nums[i - 1] + 1; });
+    if (ids.length <= 3 || !contiguous) { return ids.length <= 6 ? ids.join(", ") : ids[0] + " to " + ids[ids.length - 1] + ", not every number in between"; }
+    return ids[0] + " to " + ids[ids.length - 1];
+  }
   function countText(list) {
     var n = list.filter(applies).length;
     return currentPersona() ? n + " of " + list.length + " in scope" : list.length + (list.length === 1 ? " policy" : " policies");
@@ -1223,7 +1233,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     var n = list.filter(applies).length;
     return h("div", { class: "pcol cat-" + slug(category) + (currentPersona() && !n ? " off" : "") },
       h("h4", { text: category }),
-      h("div", { class: "range", text: CATEGORY_RANGE[category] || "" }),
+      h("div", { class: "range", text: policySpan(list) }),
       h("p", { class: "scope", text: scopeText }),
       h("div", { class: "inscope", text: countText(list) }));
   }
@@ -1299,7 +1309,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     // Two lanes from here down: the main funnel, and break-glass on its own beside it.
     var main = h("div", { class: "lane-main" });
     main.appendChild(stage(2, "Global baseline", countText(global), "100%", [
-      h("p", { text: "Applies to internal users, admins and guests alike. Break-glass accounts are excluded and take the lane on the right." }),
+      h("p", { text: "Applies to internal users, admins and guests alike. Break-glass accounts are excluded and take their own lane." }),
       breakdown(global)]));
     arrow(main);
 
@@ -1335,7 +1345,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     var bgInScope = bg.filter(applies).length;
     var lane = h("div", { class: "lane-bg cat-break-glass" + (persona && !bgInScope ? " off" : "") },
       h("h4", { text: "Break-glass" }),
-      h("div", { class: "range", text: CATEGORY_RANGE["Break-glass"] || "" }),
+      h("div", { class: "range", text: policySpan(bg) }),
       h("p", { class: "scope", text: "Emergency access accounts sit on their own for the whole funnel." }),
       h("p", { class: "scope", text: "The break-glass groups are excluded from " + excludingBg + " of the " + nonBg.length + " other policies, including the Global baseline. Each account is covered only by a policy of its own." }),
       breakdown(bg),
@@ -1368,7 +1378,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     CATEGORY_ORDER.forEach(function (category) {
       var list = all.filter(function (p) { return p.category === category; });
       if (!list.length) { return; }
-      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: String(PERSONAS.length + 1) }, category, h("span", { class: "range", text: CATEGORY_RANGE[category] || "" }))));
+      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: String(PERSONAS.length + 1) }, category, h("span", { class: "range", text: policySpan(list) }))));
       list.forEach(function (p) {
         body.appendChild(h("tr", {}, h("td", {}, pchip(p, false), " ", h("span", { text: p.title })), PERSONAS.map(function (x) {
           var yes = inScope(p, x);
@@ -1422,7 +1432,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     CATEGORY_ORDER.forEach(function (category) {
       var rows = list.filter(function (p) { return p.category === category; });
       if (!rows.length) { return; }
-      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: "7" }, category, h("span", { class: "range", text: CATEGORY_RANGE[category] || "" }))));
+      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: "7" }, category, h("span", { class: "range", text: policySpan(rows) }))));
       rows.forEach(function (p) {
         var who = h("div", {}, tags(p.view.who));
         if (p.view.whoExcl.length) { who.appendChild(h("div", { class: "kv" }, h("div", { class: "k", text: "Except" }), tags(p.view.whoExcl))); }
