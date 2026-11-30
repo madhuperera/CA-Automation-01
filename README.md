@@ -166,6 +166,9 @@ CA-Automation-01/
 │   │   ├── AU001.psd1
 │   │   └── AU002.psd1
 │   │
+│   ├── design/
+│   │   └── design.psd1
+│   │
 │   ├── ca_policies/
 │   │   ├── CA001/
 │   │   ├── CA002/
@@ -523,9 +526,19 @@ Deploy-CAPolicy -DisplayName $DisplayName -Params $Params
 
 A browsable version of this catalogue is published at **[sonitlo.icu/CA-Automation-01](https://sonitlo.icu/CA-Automation-01/)**. It lists every policy with its users, target resources, conditions, and controls, and can be filtered by category, tier, control, and condition.
 
+The page has a second tab, **[Design](https://sonitlo.icu/CA-Automation-01/#design)**, which shows how the policies work together and is laid out so it can be printed to PDF as the basis of a Solution Design:
+
+- A policy funnel: every sign-in, the break-glass carve-out, the Global baseline, the persona split, and the outcome
+- A persona selector that highlights the policies in scope for an internal user, an internal user with an active admin role, a guest, a guest with an admin role, a service provider user, or a break-glass account
+- An applicability matrix of every policy against every persona
+- Design checks that test each rule of the model against the policy scripts and list the exceptions
+- A policy register with the design intent of each policy
+
+The funnel, matrix, checks and register are derived from the policy scripts. The explanatory text on the Design tab is kept in [`data/design/design.psd1`](data/design/design.psd1).
+
 The same page is stored in the repository as [`docs/index.html`](docs/index.html) and can be opened in a browser after cloning.
 
-The page is generated from the policy scripts and must not be edited by hand. After adding or changing a policy, named location, authentication strength, authentication context, or administrative unit, regenerate it and commit the result:
+The page is generated from the policy scripts and must not be edited by hand. After adding or changing a policy, named location, authentication strength, authentication context, administrative unit, or the design text, regenerate it and commit the result:
 
 ```powershell
 ./scripts/build_policy_catalogue.ps1

@@ -11,8 +11,13 @@
     A policy script that uses a Microsoft Graph command this script has no stand-in for is not run;
     it is listed on the page with an error instead.
 
+    The page has two tabs. The Catalogue tab lists every policy and supporting object. The Design tab
+    shows how the policies work together (funnel, persona views, applicability matrix, design checks);
+    it is derived from the same policy definitions, with its narrative read from data/design/design.psd1.
+
     Re-run this script whenever a policy, named location, authentication strength, authentication
-    context or administrative unit is added or changed, and commit the regenerated docs/index.html.
+    context, administrative unit or the design narrative is added or changed, and commit the
+    regenerated docs/index.html.
 
 .EXAMPLE
     ./build_policy_catalogue.ps1
@@ -276,6 +281,11 @@ $adminUnitJson = @(foreach ($file in (Get-DataFiles "data\admin_units"))
     ConvertTo-CompactJson (ConvertTo-SortedData -Value (Import-PowerShellDataFile -Path $file.FullName))
 })
 
+# Narrative for the Design tab. Everything else on that tab is derived from the policies above.
+$designPath = Join-Path $repoRoot "data\design\design.psd1"
+$designData = if (Test-Path -LiteralPath $designPath) { Import-PowerShellDataFile -Path $designPath } else { @{ Sections = @() } }
+$designJson = ConvertTo-CompactJson (ConvertTo-SortedData -Value $designData)
+
 # ---- Page ----------------------------------------------------------------------------------
 
 # One object per line keeps Git diffs of the generated page readable.
@@ -287,7 +297,8 @@ $data = @(
     '"locations":[' + $newLine + ($locationJson -join ",$newLine") + $newLine + "],"
     '"strengths":[' + $newLine + ($strengthJson -join ",$newLine") + $newLine + "],"
     '"contexts":[' + $newLine + ($contextJson -join ",$newLine") + $newLine + "],"
-    '"adminUnits":[' + $newLine + ($adminUnitJson -join ",$newLine") + $newLine + "]"
+    '"adminUnits":[' + $newLine + ($adminUnitJson -join ",$newLine") + $newLine + "],"
+    '"design":' + $designJson
     "}"
 ) -join $newLine
 

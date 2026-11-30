@@ -199,6 +199,100 @@ table.ref td code { white-space: nowrap; }
 footer { color: var(--muted); font-size: 12.5px; margin: 40px 0 32px; }
 .empty { padding: 28px; text-align: center; color: var(--muted); }
 
+/* ---- Tabs ---- */
+nav.tabs { display: flex; gap: 4px; margin: 18px 0 0; border-bottom: 2px solid var(--border); }
+button.tab {
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--muted);
+  background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 8px 16px;
+}
+button.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+button.tab:focus-visible, button.pick:focus-visible, a.pchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Design tab ---- */
+#tab-design h3 { font-size: 15px; margin: 22px 0 6px; }
+.prose { max-width: 100ch; }
+.prose p { margin: 0 0 10px; }
+.prose ul { margin: 0 0 10px; padding-left: 20px; }
+.prose li { margin-bottom: 5px; }
+.picker {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 14px; margin: 12px 0 16px;
+}
+.picker .filter-row:first-child { margin-top: 0; }
+button.pick {
+  font: inherit; font-size: 13px; cursor: pointer; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
+}
+button.pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.persona-note { margin: 10px 0 0; color: var(--muted); max-width: 100ch; }
+.persona-note b { color: var(--text); }
+
+.funnel { margin: 6px 0 4px; }
+.fstage { margin: 0; }
+.fbar {
+  width: var(--w, 100%); margin: 0 auto; background: var(--accent); color: var(--surface);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 26px 100%);
+  padding: 8px 44px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: center; text-align: center;
+}
+.fbar .fnum { font-weight: 700; opacity: 0.85; }
+.fbar .ftitle { font-weight: 700; font-size: 15px; }
+.fbar .fcount { font-size: 12.5px; opacity: 0.9; }
+.fbody {
+  background: var(--surface); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 10px 10px;
+  width: calc(var(--w, 100%) - 52px); min-width: min(100%, 300px); margin: 0 auto; padding: 10px 14px 12px;
+}
+.fbody.wide { width: 100%; }
+.fbody p { margin: 0 0 8px; color: var(--muted); }
+.fbody p:last-child { margin-bottom: 0; }
+.farrow { text-align: center; color: var(--muted); font-size: 13px; line-height: 1; padding: 5px 0; }
+.pchips { display: flex; flex-wrap: wrap; gap: 5px; }
+a.pchip {
+  display: inline-block; font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-decoration: none;
+  border-radius: 6px; padding: 2px 7px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+}
+a.pchip.block { background: var(--block-soft); border-color: transparent; color: var(--block); }
+a.pchip.grant { background: var(--grant-soft); border-color: transparent; color: var(--grant); }
+a.pchip.session { background: var(--session-soft); border-color: transparent; color: var(--session); }
+a.pchip.dim { opacity: 0.28; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+.legend span.key { display: inline-flex; gap: 5px; align-items: center; }
+
+.pgrid { display: grid; grid-template-columns: minmax(0, 1.5fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; }
+.pcol { border: 1px solid var(--border); border-top: 4px solid var(--cat); border-radius: 8px; padding: 9px 10px 10px; background: var(--bg); }
+.pcol.off { opacity: 0.55; }
+.pcol h4 { margin: 0; font-size: 14px; }
+.pcol .range { color: var(--muted); font-size: 12px; margin: 1px 0 4px; }
+.pcol .scope { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+.pcol .inscope { font-size: 12.5px; font-weight: 600; margin: 8px 0 0; }
+.plink {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  width: 128px; font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; padding: 6px;
+}
+.plink b { color: var(--text); font-size: 12.5px; }
+.plink .sym { font-size: 18px; line-height: 1.1; color: var(--accent); }
+.plink.on { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.outcomes { display: flex; flex-wrap: wrap; gap: 8px; }
+.outcomes .stat { min-width: 120px; background: var(--bg); }
+
+table.matrix { min-width: 760px; }
+table.matrix th.pcell, table.matrix td.pcell { text-align: center; width: 11%; }
+table.matrix thead th { white-space: normal; vertical-align: bottom; }
+table.matrix td.yes { color: var(--accent); font-weight: 700; }
+table.matrix td.sel, table.matrix th.sel { background: var(--accent-soft); }
+table.checks td:first-child, table.register td:first-child { font-family: inherit; font-size: inherit; }
+.pass { color: var(--grant); font-weight: 700; white-space: nowrap; }
+.warn { color: var(--block); font-weight: 700; white-space: nowrap; }
+table.register { min-width: 980px; }
+table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); }
+.print-only { display: none; }
+
+@media (max-width: 900px) {
+  .pgrid { grid-template-columns: minmax(0, 1fr); }
+  .plink { width: auto; flex-direction: row; gap: 8px; }
+  .fbar { clip-path: none; border-radius: 8px 8px 0 0; padding: 8px 12px; }
+  .fbar, .fbody { width: 100%; }
+}
+
 @media (max-width: 640px) {
   .filter-row { flex-direction: column; gap: 4px; }
   .filter-row > .label { flex: none; padding-top: 0; }
@@ -218,13 +312,19 @@ footer { color: var(--muted); font-size: 12.5px; margin: 40px 0 32px; }
   }
   body { font-size: 11px; }
   .wrap { max-width: none; padding: 0; }
-  .filters, .toolbar button, nav.jump, .caret, .theme-toggle { display: none; }
+  .filters, .toolbar button, nav.jump, nav.tabs, .picker, .caret, .theme-toggle { display: none; }
+  .print-only { display: block; }
   .table-scroll { overflow: visible; }
   table.policies, table.ref { min-width: 0; }
   thead { display: table-header-group; }
   h1, h2, tr.group { page-break-after: avoid; }
   tr.policy, .card, table.ref tr { page-break-inside: avoid; }
   section + section { page-break-before: always; }
+  #tab-design section + section { page-break-before: auto; }
+  #tab-design section.break { page-break-before: always; }
+  .fstage, .pcol, .prose li, table.matrix tr, table.checks tr, table.register tr { page-break-inside: avoid; }
+  #tab-design h3 { page-break-after: avoid; }
+  a.pchip.dim { opacity: 0.35; }
   a { color: inherit; text-decoration: none; }
 }
 </style>
@@ -236,8 +336,15 @@ footer { color: var(--muted); font-size: 12.5px; margin: 40px 0 32px; }
       <h1>Conditional Access Policy Catalogue</h1>
       <button class="theme-toggle" id="theme-toggle" type="button">Switch theme</button>
     </div>
-    <p class="lead">Every Conditional Access policy defined in this repository, read directly from the policy scripts. Select a policy to see its full definition.</p>
+    <p class="lead">Every Conditional Access policy defined in this repository, read directly from the policy scripts. The Catalogue tab lists each policy and supporting object; the Design tab shows how the policies work together.</p>
     <div class="stats" id="stats"></div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" id="tabbtn-catalogue" type="button" role="tab" aria-selected="true" aria-controls="tab-catalogue">Catalogue</button>
+      <button class="tab" id="tabbtn-design" type="button" role="tab" aria-selected="false" aria-controls="tab-design">Design</button>
+    </nav>
+  </header>
+
+  <div id="tab-catalogue" role="tabpanel" aria-labelledby="tabbtn-catalogue">
     <nav class="jump" aria-label="Sections">
       <a href="#policies">Policies</a>
       <a href="#locations">Named locations</a>
@@ -246,7 +353,6 @@ footer { color: var(--muted); font-size: 12.5px; margin: 40px 0 32px; }
       <a href="#admin-units">Administrative units</a>
       <a href="#roles">Admin roles</a>
     </nav>
-  </header>
 
   <section id="policies">
     <h2>Policies</h2>
@@ -300,6 +406,60 @@ footer { color: var(--muted); font-size: 12.5px; margin: 40px 0 32px; }
     <p class="section-note">Microsoft Entra roles referenced by the policies, either as the target of a policy or as an exclusion.</p>
     <div class="table-scroll"><table class="ref"><thead><tr><th>Role template ID</th><th>Role</th><th>Included by</th><th>Excluded by</th></tr></thead><tbody id="ref-roles"></tbody></table></div>
   </section>
+
+  </div>
+
+  <div id="tab-design" role="tabpanel" aria-labelledby="tabbtn-design" hidden>
+    <section id="design-intro">
+      <h2>Conditional Access design</h2>
+      <p class="section-note">How the policies work together. The funnel, persona views, matrix, checks and register on this tab are generated from the policy scripts. Use the browser's print function on this tab to save the design as a PDF.</p>
+      <div class="prose" id="design-before"></div>
+    </section>
+
+    <section id="design-funnel">
+      <h2>Policy funnel</h2>
+      <p class="section-note">A sign-in passes through the stages from top to bottom. Pick a persona to see which policies have it in scope; the other policies are dimmed. Select a policy to open it in the catalogue.</p>
+      <div class="picker">
+        <div class="filter-row"><div class="label">Persona</div><div class="chips" id="pick-persona"></div></div>
+        <div class="filter-row"><div class="label">Tier</div><div class="chips" id="pick-tier"></div></div>
+        <p class="persona-note" id="persona-note"></p>
+      </div>
+      <p class="print-only" id="persona-print"></p>
+      <div class="funnel" id="funnel"></div>
+      <div class="legend">
+        <span class="key"><span class="tag block">Block</span></span>
+        <span class="key"><span class="tag grant">Grant with a requirement</span></span>
+        <span class="key"><span class="tag session">Session control only</span></span>
+        <span>A dimmed policy does not have the selected persona in scope.</span>
+      </div>
+    </section>
+
+    <section id="design-personas">
+      <div class="prose" id="design-after-personas"></div>
+    </section>
+
+    <section id="design-matrix" class="break">
+      <h2>Applicability matrix</h2>
+      <p class="section-note">Which policies have each persona in scope through their user assignments. A dot means the policy can apply to that persona, subject to the policy's conditions.</p>
+      <div class="table-scroll"><table class="ref matrix"><thead id="matrix-head"></thead><tbody id="matrix-body"></tbody></table></div>
+    </section>
+
+    <section id="design-checks">
+      <h2>Design checks</h2>
+      <p class="section-note">Each rule of the design model, checked against the policy scripts. An exception is a policy whose assignments do not follow the rule for its number range.</p>
+      <div class="table-scroll"><table class="ref checks"><thead><tr><th>Rule</th><th>Result</th><th>Exceptions</th></tr></thead><tbody id="checks-body"></tbody></table></div>
+    </section>
+
+    <section id="design-narrative">
+      <div class="prose" id="design-after"></div>
+    </section>
+
+    <section id="design-register" class="break">
+      <h2>Policy register</h2>
+      <p class="section-note" id="register-note"></p>
+      <div class="table-scroll"><table class="ref register"><thead><tr><th>Policy</th><th>Design intent</th><th>Applies to</th><th>Target</th><th>Conditions</th><th>Controls</th><th>Tier</th></tr></thead><tbody id="register-body"></tbody></table></div>
+    </section>
+  </div>
 
   <footer>
     Generated by <code>scripts/build_policy_catalogue.ps1</code> from the policy scripts. Do not edit this page by hand; re-run the script after changing a policy.
@@ -815,6 +975,282 @@ footer { color: var(--muted); font-size: 12.5px; margin: 40px 0 32px; }
     if (failed) { stat(failed, "could not be read"); }
   }
 
+  // ---- Design tab -----------------------------------------------------------------------
+  // Everything here is derived from the same captured policy definitions as the catalogue.
+  var DESIGN = DATA.design || { Sections: [] };
+  var BG_GROUPS = uniq([].concat.apply([], POLICIES.filter(function (p) { return p.category === "Break-glass"; }).map(function (p) { return p.view.lists.inclGroups; })));
+  var PERSONAS = [
+    { key: "internal", name: "Internal user", short: "Internal user", guest: null, role: false, groups: [],
+      note: "A member account with none of the listed admin roles active." },
+    { key: "internal-admin", name: "Internal user with an active admin role", short: "Internal user, admin role active", guest: null, role: true, groups: [],
+      note: "The same member account after one of the listed admin roles has been activated. The internal policies that exclude the roles hand over to the admin policies." },
+    { key: "guest", name: "B2B collaboration guest", short: "B2B guest", guest: "b2bCollaborationGuest", role: false, groups: [],
+      note: "A guest invited from another organisation, with no admin role in this tenant." },
+    { key: "guest-admin", name: "B2B collaboration guest with an admin role", short: "B2B guest, admin role", guest: "b2bCollaborationGuest", role: true, groups: [],
+      note: "A guest who holds one of the listed admin roles in this tenant. The guest policies and the admin policies stack: all of them must be satisfied." },
+    { key: "sp", name: "Service provider user", short: "Service provider user", guest: "serviceProvider", role: false, groups: [],
+      note: "A user from a service provider tenant working in this tenant." },
+    { key: "bg", name: "Break-glass account", short: "Break-glass account", guest: null, role: true, groups: BG_GROUPS,
+      note: "An emergency access account. It is a member of a break-glass group and holds an admin role. Each account is covered by its own break-glass policy; both are shown." }
+  ];
+  var designState = { persona: null, tier: "all" };
+
+  function inScope(p, persona) {
+    var L = p.view.lists;
+    function inGroups(list) { return list.some(function (g) { return persona.groups.indexOf(g) !== -1; }); }
+    var included = L.includeUsers.indexOf("All") !== -1 ||
+      (persona.role && L.inclRoles.length > 0) ||
+      (!!persona.guest && L.inclGuests.indexOf(persona.guest) !== -1) ||
+      inGroups(L.inclGroups);
+    var excluded = (persona.role && L.exclRoles.length > 0) ||
+      (!!persona.guest && L.exclGuests.indexOf(persona.guest) !== -1) ||
+      inGroups(L.exclGroups);
+    return included && !excluded;
+  }
+  function outcome(p) {
+    var cls = p.view.controls.map(function (c) { return c.cls; });
+    if (cls.indexOf("block") !== -1) { return "block"; }
+    if (cls.indexOf("grant") !== -1) { return "grant"; }
+    return cls.indexOf("session") !== -1 ? "session" : "";
+  }
+  function designPolicies() {
+    return POLICIES.filter(function (p) { return !p.error && (designState.tier === "all" || p.tier === "Core"); });
+  }
+  function currentPersona() {
+    return PERSONAS.filter(function (x) { return x.key === designState.persona; })[0] || null;
+  }
+  function applies(p) { var persona = currentPersona(); return !persona || inScope(p, persona); }
+  function pchip(p, dim) {
+    return h("a", { class: "pchip " + outcome(p) + (dim ? " dim" : ""), href: "#" + p.id, title: p.title + "\n" + p.displayName, text: p.id });
+  }
+  function chipRow(list) {
+    if (!list.length) { return h("span", { class: "muted", text: "No policies in this tier" }); }
+    return h("div", { class: "pchips" }, list.map(function (p) { return pchip(p, !applies(p)); }));
+  }
+  function countText(list) {
+    var n = list.filter(applies).length;
+    return currentPersona() ? n + " of " + list.length + " in scope" : list.length + (list.length === 1 ? " policy" : " policies");
+  }
+  function prose(host, sections) {
+    host.textContent = "";
+    sections.forEach(function (sec) {
+      host.appendChild(h("h3", { text: sec.Title }));
+      var list = null;
+      arr(sec.Body).forEach(function (line) {
+        var isBullet = /^- /.test(line);
+        var parts = String(line).replace(/^- /, "").split("`").map(function (t, i) { return i % 2 ? h("code", { text: t }) : t; });
+        if (isBullet) {
+          if (!list) { list = h("ul", {}); host.appendChild(list); }
+          list.appendChild(h("li", {}, parts));
+        } else {
+          list = null;
+          host.appendChild(h("p", {}, parts));
+        }
+      });
+    });
+  }
+  function stage(n, title, count, width, body, wide) {
+    var bar = h("div", { class: "fbar" }, h("span", { class: "fnum", text: String(n) }), h("span", { class: "ftitle", text: title }), count ? h("span", { class: "fcount", text: count }) : null);
+    var el = h("div", { class: "fstage" }, bar, h("div", { class: "fbody" + (wide ? " wide" : "") }, body));
+    el.style.setProperty("--w", width);
+    return el;
+  }
+  function personaColumn(category, scopeText, list) {
+    var n = list.filter(applies).length;
+    return h("div", { class: "pcol cat-" + slug(category) + (currentPersona() && !n ? " off" : "") },
+      h("h4", { text: category }),
+      h("div", { class: "range", text: CATEGORY_RANGE[category] || "" }),
+      h("p", { class: "scope", text: scopeText }),
+      chipRow(list),
+      h("div", { class: "inscope", text: countText(list) }));
+  }
+  function link(symbol, title, text, on) {
+    return h("div", { class: "plink" + (on ? " on" : "") }, h("span", { class: "sym", text: symbol }), h("b", { text: title }), h("span", { text: text }));
+  }
+
+  function renderFunnel() {
+    var all = designPolicies();
+    var persona = currentPersona();
+    function cat(name) { return all.filter(function (p) { return p.category === name; }); }
+    var bg = cat("Break-glass"), global = cat("Global"), admins = cat("Admins"), internals = cat("Internals"), guests = cat("Guests & External");
+    var known = ["Break-glass", "Global", "Admins", "Internals", "Guests & External"];
+    var others = all.filter(function (p) { return known.indexOf(p.category) === -1; });
+    var nonBg = all.filter(function (p) { return p.category !== "Break-glass"; });
+    var excludingBg = nonBg.filter(function (p) { return BG_GROUPS.every(function (g) { return p.view.lists.exclGroups.indexOf(g) !== -1; }); }).length;
+    var host = document.getElementById("funnel");
+    host.textContent = "";
+    function arrow() { host.appendChild(h("div", { class: "farrow", "aria-hidden": "true", text: "▼" })); }
+
+    host.appendChild(stage(1, "Every sign-in", all.length + " policies in " + (designState.tier === "core" ? "Core mode" : "the full set"), "100%",
+      h("p", { text: "A user signs in to an application. Every policy whose assignments match the sign-in is evaluated. All of them must be satisfied, and a block in any one of them wins." })));
+    arrow();
+    host.appendChild(stage(2, "Break-glass carve-out", countText(bg), "90%", [
+      h("p", { text: "Emergency access accounts leave the funnel here. The break-glass groups are excluded from " + excludingBg + " of the " + nonBg.length + " other policies, and each account is covered by a policy of its own." }),
+      chipRow(bg)]));
+    arrow();
+    host.appendChild(stage(3, "Global baseline", countText(global), "80%", [
+      h("p", { text: "Applies to everyone who is left: internal users, admins and guests alike." }),
+      chipRow(global)]));
+    arrow();
+    var handover = !!persona && !persona.guest && persona.role && persona.key !== "bg";
+    var stack = !!persona && !!persona.guest && persona.role;
+    host.appendChild(stage(4, "Persona", "who is signing in decides the next set", "70%",
+      h("div", { class: "pgrid" },
+        personaColumn("Internals", "All users, except guest types and the listed admin roles.", internals),
+        link("⇄", "Handover", "An internal user moves to the admin policies when a listed role is activated.", handover),
+        personaColumn("Admins", "Accounts with one of the listed admin roles active.", admins),
+        link("+", "Stack", "A guest with a listed admin role gets the guest and the admin policies together.", stack),
+        personaColumn("Guests & External", "Accounts selected by guest or external user type.", guests)), true));
+    if (others.length) {
+      arrow();
+      host.appendChild(stage("", "Other policies", countText(others), "70%", chipRow(others)));
+    }
+    arrow();
+    var scoped = all.filter(applies);
+    function count(kind) { return scoped.filter(function (p) { return outcome(p) === kind; }).length; }
+    function stat(n, text) { return h("div", { class: "stat" }, h("b", { text: String(n) }), h("span", { text: text })); }
+    host.appendChild(stage(5, "Conditions and outcome", (persona ? scoped.length + " policies in scope for this persona" : scoped.length + " policies"), "60%", [
+      h("p", { text: "Each policy in scope then checks its own conditions: the application, device, location, client and risk. If they match, its control is enforced." }),
+      h("div", { class: "outcomes" }, stat(count("block"), "can block"), stat(count("grant"), "grant with a requirement"), stat(count("session"), "session control only"))], true));
+
+    var note = document.getElementById("persona-note");
+    note.textContent = "";
+    if (persona) { note.appendChild(h("b", { text: persona.name + ". " })); note.appendChild(document.createTextNode(persona.note)); }
+    else { note.textContent = "No persona selected: every policy is shown."; }
+    document.getElementById("persona-print").textContent = "View shown: " + (persona ? persona.name : "all personas") + ", " + (designState.tier === "core" ? "Core tier" : "all policies (Advanced)") + ".";
+  }
+
+  function renderMatrix() {
+    var all = designPolicies();
+    var head = document.getElementById("matrix-head"), body = document.getElementById("matrix-body");
+    head.textContent = ""; body.textContent = "";
+    head.appendChild(h("tr", {}, h("th", { text: "Policy" }), PERSONAS.map(function (x) {
+      return h("th", { class: "pcell" + (x.key === designState.persona ? " sel" : ""), text: x.short });
+    })));
+    CATEGORY_ORDER.forEach(function (category) {
+      var list = all.filter(function (p) { return p.category === category; });
+      if (!list.length) { return; }
+      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: String(PERSONAS.length + 1) }, category, h("span", { class: "range", text: CATEGORY_RANGE[category] || "" }))));
+      list.forEach(function (p) {
+        body.appendChild(h("tr", {}, h("td", {}, pchip(p, false), " ", h("span", { text: p.title })), PERSONAS.map(function (x) {
+          var yes = inScope(p, x);
+          return h("td", { class: "pcell" + (yes ? " yes" : "") + (x.key === designState.persona ? " sel" : ""), text: yes ? "●" : "", title: yes ? "In scope" : "Not in scope" });
+        })));
+      });
+    });
+  }
+
+  function renderChecks() {
+    var all = designPolicies();
+    var allGuestTypes = Object.keys(GUEST_TYPES);
+    function cat(name) { return all.filter(function (p) { return p.category === name; }); }
+    var nonBg = all.filter(function (p) { return p.category !== "Break-glass"; });
+    var checks = [
+      { rule: "The break-glass groups are excluded from every policy outside the break-glass range.", scope: nonBg,
+        ok: function (p) { return BG_GROUPS.every(function (g) { return p.view.lists.exclGroups.indexOf(g) !== -1; }); } },
+      { rule: "Every policy outside the break-glass range has its own exclusion group.", scope: nonBg,
+        ok: function (p) { return p.view.lists.exclGroups.some(function (g) { return g.indexOf("-" + p.id + "-Exclude") !== -1; }); } },
+      { rule: "Every policy is deployed in report-only mode.", scope: all,
+        ok: function (p) { return p.state === "enabledForReportingButNotEnforced"; } },
+      { rule: "Global policies apply to all users and are not scoped by admin role.", scope: cat("Global"),
+        ok: function (p) { return p.view.lists.includeUsers.indexOf("All") !== -1 && !p.view.lists.inclRoles.length && !p.view.lists.exclRoles.length; } },
+      { rule: "Admin policies are scoped by admin role.", scope: cat("Admins"),
+        ok: function (p) { return p.view.lists.inclRoles.length > 0; } },
+      { rule: "Internal policies exclude every guest and external user type.", scope: cat("Internals"),
+        ok: function (p) { return allGuestTypes.every(function (t) { return p.view.lists.exclGuests.indexOf(t) !== -1; }); } },
+      { rule: "Internal policies exclude the listed admin roles, so that admins are handed over to the admin policies.", scope: cat("Internals"),
+        ok: function (p) { return p.view.lists.exclRoles.length > 0; } },
+      { rule: "Guest policies are scoped by guest or external user type.", scope: cat("Guests & External"),
+        ok: function (p) { return p.view.lists.inclGuests.length > 0 && p.view.lists.includeUsers.indexOf("All") === -1; } }
+    ];
+    var body = document.getElementById("checks-body");
+    body.textContent = "";
+    checks.forEach(function (c) {
+      var bad = c.scope.filter(function (p) { return !c.ok(p); });
+      body.appendChild(h("tr", {},
+        h("td", { text: c.rule }),
+        h("td", {}, h("span", { class: bad.length ? "warn" : "pass", text: bad.length ? bad.length + (bad.length === 1 ? " exception" : " exceptions") : "Followed by all " + c.scope.length })),
+        h("td", {}, bad.length ? h("div", { class: "pchips" }, bad.map(function (p) { return pchip(p, false); })) : h("span", { class: "muted", text: "None" }))));
+    });
+  }
+
+  function renderRegister() {
+    var persona = currentPersona();
+    var list = designPolicies().filter(applies);
+    var body = document.getElementById("register-body");
+    body.textContent = "";
+    document.getElementById("register-note").textContent = (persona ? "The " + list.length + " policies that have the selected persona (" + persona.name + ") in scope" : "All " + list.length + " policies") +
+      (designState.tier === "core" ? " in the Core tier" : "") + ", with the design intent of each. Select a policy for its full definition.";
+    CATEGORY_ORDER.forEach(function (category) {
+      var rows = list.filter(function (p) { return p.category === category; });
+      if (!rows.length) { return; }
+      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: "7" }, category, h("span", { class: "range", text: CATEGORY_RANGE[category] || "" }))));
+      rows.forEach(function (p) {
+        var who = h("div", {}, tags(p.view.who));
+        if (p.view.whoExcl.length) { who.appendChild(h("div", { class: "kv" }, h("div", { class: "k", text: "Except" }), tags(p.view.whoExcl))); }
+        body.appendChild(h("tr", { class: "cat-" + slug(category) },
+          h("td", { class: "rid" }, pchip(p, false)),
+          h("td", {}, h("div", { class: "ptitle", text: p.title }), p.objective ? h("div", { class: "muted", text: p.objective }) : null),
+          h("td", {}, who),
+          h("td", {}, tags(p.view.target)),
+          h("td", {}, tags(p.view.conditions)),
+          h("td", {}, tags(p.view.controls)),
+          h("td", {}, tag(p.tier, p.tier === "Core" ? "tier-core" : ""))));
+      });
+    });
+  }
+
+  function renderDesign() { renderFunnel(); renderMatrix(); renderChecks(); renderRegister(); }
+
+  function buildDesign() {
+    var sections = arr(DESIGN.Sections);
+    prose(document.getElementById("design-before"), sections.filter(function (x) { return x.Position === "Before"; }));
+    prose(document.getElementById("design-after-personas"), sections.filter(function (x) { return x.Position !== "Before" && x.Id === "personas"; }));
+    prose(document.getElementById("design-after"), sections.filter(function (x) { return x.Position !== "Before" && x.Id !== "personas"; }));
+
+    function picker(hostId, options, stateKey) {
+      var host = document.getElementById(hostId);
+      options.forEach(function (o) {
+        var b = h("button", { class: "pick", type: "button", "aria-pressed": String(designState[stateKey] === o.value), text: o.text });
+        b.addEventListener("click", function () {
+          designState[stateKey] = o.value;
+          Array.prototype.forEach.call(host.querySelectorAll("button.pick"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          renderDesign();
+        });
+        host.appendChild(b);
+      });
+    }
+    picker("pick-persona", [{ value: null, text: "All personas" }].concat(PERSONAS.map(function (x) { return { value: x.key, text: x.name }; })), "persona");
+    picker("pick-tier", [{ value: "all", text: "All policies (Advanced)" }, { value: "core", text: "Core only" }], "tier");
+    renderDesign();
+  }
+
+  // ---- Tabs -----------------------------------------------------------------------------
+  function showTab(name) {
+    ["catalogue", "design"].forEach(function (t) {
+      document.getElementById("tab-" + t).hidden = (t !== name);
+      document.getElementById("tabbtn-" + t).setAttribute("aria-selected", String(t === name));
+    });
+  }
+  function routeFromHash() {
+    var id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (id === "design" || /^design-/.test(id)) {
+      showTab("design");
+      var target = id === "design" ? null : document.getElementById(id);
+      if (target) { target.scrollIntoView({ block: "start" }); }
+      return;
+    }
+    showTab("catalogue");
+    openFromHash();
+    var section = id && !POLICIES.some(function (p) { return p.id === id; }) ? document.getElementById(id) : null;
+    if (section) { section.scrollIntoView({ block: "start" }); }
+  }
+  document.getElementById("tabbtn-design").addEventListener("click", function () { location.hash = "design"; });
+  document.getElementById("tabbtn-catalogue").addEventListener("click", function () {
+    if (location.hash) { history.replaceState(null, "", location.pathname + location.search); }
+    showTab("catalogue");
+  });
+
   // ---- Wiring ---------------------------------------------------------------------------
   function openFromHash() {
     var id = decodeURIComponent(location.hash.replace(/^#/, ""));
@@ -846,13 +1282,14 @@ footer { color: var(--muted); font-size: 12.5px; margin: 40px 0 32px; }
   buildFilters();
   buildReferences();
   render();
-  openFromHash();
+  buildDesign();
+  routeFromHash();
 
   searchBox.addEventListener("input", render);
   document.getElementById("clear").addEventListener("click", function () { clearFilters(); render(); });
   document.getElementById("expand").addEventListener("click", function () { (render.shown || []).forEach(function (p) { openIds[p.id] = true; }); render(); });
   document.getElementById("collapse").addEventListener("click", function () { openIds = {}; render(); });
-  window.addEventListener("hashchange", openFromHash);
+  window.addEventListener("hashchange", routeFromHash);
 })();
 </script>
 </body>
