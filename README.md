@@ -532,7 +532,7 @@ The page has a second tab, **[Design](https://sonitlo.icu/CA-Automation-01/#desi
 | Section | What it shows |
 |---|---|
 | Summary | A plain-language account of what the design does, what people will notice, and what it needs |
-| Policy funnel | Every sign-in, the break-glass carve-out, the Global baseline, the persona split, and the outcome |
+| Policy funnel | Every sign-in, the Global baseline, the persona split, the policies that always apply and those that apply only in a given situation, and the outcome. Break-glass accounts run in their own lane beside the funnel |
 | Control coverage | Which policies deliver each control to each persona |
 | Applicability matrix | Every policy against every persona |
 | Design checks | Each rule of the model tested against the policy scripts, with the exceptions listed |
