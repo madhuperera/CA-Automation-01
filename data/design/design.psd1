@@ -38,7 +38,7 @@
                 "- Guests are asked for MFA (CA302) and are blocked outside the trusted countries (CA301)."
                 "- Service provider users are asked for MFA (CA304) and are blocked outside the trusted countries (CA303)."
                 "- Emergency accounts are not affected by any of the above. Each must use the strong sign-in method set for it (CA151, CA152)."
-                "The Advanced tier adds further requirements, such as managed or compliant devices, phishing-resistant MFA, shorter sessions on unmanaged devices, and responses to risky sign-ins. The sign-in simulator on this page shows the effect for a specific situation."
+                "The Advanced tier adds further requirements, such as managed or compliant devices, phishing-resistant MFA, shorter sessions on unmanaged devices, and responses to risky sign-ins."
             )
         }
         @{
@@ -60,7 +60,7 @@
             Body     = @(
                 "- This page describes the baseline policy set held in the repository. It does not show the state of any tenant."
                 "- Every policy is created in report-only mode. A policy must be reviewed against the tenant's own sign-in logs before it is switched on."
-                "- The persona views and the sign-in simulator are illustrations built from the policy definitions. They do not replace the What If tool in the Microsoft Entra admin center, which evaluates a real tenant."
+                "- The persona views are illustrations built from the policy definitions. They do not replace the What If tool in the Microsoft Entra admin center, which evaluates a real tenant."
             )
         }
         @{

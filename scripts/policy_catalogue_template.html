@@ -249,6 +249,7 @@ button.pick[aria-pressed="true"] { background: var(--accent); border-color: var(
 a.pchip {
   display: inline-block; font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-decoration: none;
   border-radius: 6px; padding: 2px 7px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  white-space: nowrap; overflow-wrap: normal;
 }
 a.pchip.block { background: var(--block-soft); border-color: transparent; color: var(--block); }
 a.pchip.grant { background: var(--grant-soft); border-color: transparent; color: var(--grant); }
@@ -283,7 +284,7 @@ table.checks td:first-child, table.register td:first-child { font-family: inheri
 .pass { color: var(--grant); font-weight: 700; white-space: nowrap; }
 .warn { color: var(--block); font-weight: 700; white-space: nowrap; }
 table.register { min-width: 980px; }
-table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); }
+table.ref td.rid { white-space: nowrap; overflow-wrap: normal; border-left: 4px solid var(--cat); }
 .print-only { display: none; }
 
 /* ---- Design tab: document furniture ---- */
@@ -303,30 +304,6 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
 .copied { color: var(--grant); font-size: 12.5px; }
 .cover, .toc-print { display: none; }
 .doc-meta { color: var(--muted); font-size: 12.5px; margin: 6px 0 0; }
-
-/* ---- Simulator ---- */
-.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 14px; }
-.sim-field label, .sim-field .lab { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
-.sim-field select {
-  width: 100%; font: inherit; font-size: 13.5px; color: var(--text); background: var(--bg);
-  border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;
-}
-.sim-field select:focus-visible, .sim-locs input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.sim-field.wide { grid-column: 1 / -1; }
-.sim-locs { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; }
-.sim-locs label { display: flex; gap: 6px; align-items: flex-start; color: var(--text); font-size: 13px; margin: 0; }
-.verdict { border: 1px solid var(--border); border-left: 6px solid var(--muted); border-radius: 10px; background: var(--surface); padding: 12px 14px; margin: 14px 0 0; }
-.verdict.block { border-left-color: var(--block); }
-.verdict.grant { border-left-color: var(--grant); }
-.verdict.none { border-left-color: var(--muted); }
-.verdict .vhead { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
-.verdict.block .vhead { color: var(--block); }
-.verdict.grant .vhead { color: var(--grant); }
-.verdict p { margin: 0 0 8px; }
-.verdict table { margin-top: 6px; }
-.verdict details { margin-top: 10px; }
-.verdict summary { cursor: pointer; color: var(--accent); }
-.sim-scenario { color: var(--muted); font-size: 12.5px; }
 
 /* ---- Coverage, rollout, tenant ---- */
 table.coverage { min-width: 860px; }
@@ -390,7 +367,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
   }
   body { font-size: 11px; }
   .wrap { max-width: none; padding: 0; }
-  .filters, .toolbar button, nav.jump, nav.tabs, .picker, .caret, .theme-toggle, .drawer, .dropzone, .screen-only, .verdict details { display: none !important; }
+  .filters, .toolbar button, nav.jump, nav.tabs, .picker, .caret, .theme-toggle, .drawer, .dropzone, .screen-only { display: none !important; }
   .print-only { display: block; }
   .table-scroll { overflow: visible; }
   table.policies, table.ref { min-width: 0; }
@@ -413,7 +390,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
   .cover th { width: 34%; background: var(--surface-2); font-size: 11px; text-transform: none; letter-spacing: 0; }
   .toc-print { display: block; page-break-after: always; }
   .toc-print ol { padding-left: 22px; font-size: 13px; line-height: 2; }
-  .notice, .verdict, .sim-scenario { page-break-inside: avoid; }
+  .notice { page-break-inside: avoid; }
   #design-tenant.empty-tenant { display: none; }
   .pgrid { gap: 5px; }
   .plink { width: 84px; font-size: 10px; padding: 4px; }
@@ -545,7 +522,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
 
     <section id="design-intro">
       <h2>Design model</h2>
-      <p class="section-note">How the policies work together. The funnel, simulator, coverage, matrix, checks, rollout view and register on this tab are generated from the policy scripts.</p>
+      <p class="section-note">How the policies work together. The funnel, coverage, matrix, checks, rollout view and register on this tab are generated from the policy scripts.</p>
       <div class="prose" id="design-before"></div>
     </section>
 
@@ -565,16 +542,6 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     <section id="design-personas">
       <h2>Personas</h2>
       <div class="prose" id="design-after-personas"></div>
-    </section>
-
-    <section id="design-simulator" class="break">
-      <h2>Sign-in simulator</h2>
-      <p class="section-note">Describe a sign-in and see which policies would act on it and what the result would be once the policies are switched on. This is an illustration built from the policy definitions, not an evaluation of a tenant.</p>
-      <div class="picker screen-only">
-        <div class="sim-grid" id="sim-fields"></div>
-      </div>
-      <p class="sim-scenario" id="sim-scenario"></p>
-      <div id="sim-result"></div>
     </section>
 
     <section id="design-coverage" class="break">
@@ -1376,162 +1343,6 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     });
   }
 
-  // ---- Sign-in simulator ----------------------------------------------------------------
-  var O365_GROUP = ["All", "Office365"];
-  var SIM_APPS = {
-    "other": { text: "Any other application", ids: ["All"] },
-    "o365": { text: "Office 365 (another Office 365 app)", ids: O365_GROUP },
-    "exo": { text: "Exchange Online", ids: O365_GROUP.concat(["00000002-0000-0ff1-ce00-000000000000"]) },
-    "spo": { text: "SharePoint Online", ids: O365_GROUP.concat(["00000003-0000-0ff1-ce00-000000000000"]) },
-    "teams": { text: "Microsoft Teams", ids: O365_GROUP.concat(["cc15fd57-2c6c-4117-a88c-83b1d56b4bbe"]) },
-    "portals": { text: "Microsoft Admin Portals", ids: ["All", "MicrosoftAdminPortals"] },
-    "azure": { text: "Windows Azure Service Management API", ids: ["All", "797f4846-ba00-4fd7-ba43-dac1f8f63013"] },
-    "intune": { text: "Microsoft Intune Enrollment", ids: ["All", "d4ebce55-015a-49b5-a083-c84d1797ae8c"] },
-    "actsec": { text: "Action: register security information", action: "urn:user:registersecurityinfo" },
-    "actdev": { text: "Action: register or join a device", action: "urn:user:registerdevice" }
-  };
-  function opts(map) { return Object.keys(map).map(function (k) { return { v: k, text: map[k].text || map[k] }; }); }
-  var SIM_FIELDS = [
-    { key: "app", label: "Signing in to", options: opts(SIM_APPS) },
-    { key: "client", label: "Using", options: opts({ "browser": "A browser", "mobileAppsAndDesktopClients": "A mobile or desktop app", "exchangeActiveSync": "An Exchange ActiveSync client", "other": "Another legacy protocol client" }) },
-    { key: "platform", label: "Device platform", options: opts({ "windows": "Windows", "macos": "macOS", "ios": "iOS", "android": "Android", "linux": "Linux", "other": "Another or unknown platform" }) },
-    { key: "join", label: "Device identity", options: opts({ "aad": "Microsoft Entra joined", "hybrid": "Microsoft Entra hybrid joined", "reg": "Microsoft Entra registered", "none": "Not known to Microsoft Entra" }) },
-    { key: "owner", label: "Device ownership", options: opts({ "company": "Company owned", "personal": "Personally owned" }) },
-    { key: "compliant", label: "Device compliance", options: opts({ "yes": "Marked compliant", "no": "Not compliant" }) },
-    { key: "srisk", label: "Sign-in risk", options: opts({ "none": "None", "low": "Low", "medium": "Medium", "high": "High" }) },
-    { key: "urisk", label: "User risk", options: opts({ "none": "None", "low": "Low", "medium": "Medium", "high": "High" }) },
-    { key: "flow", label: "Sign-in flow", options: opts({ "none": "Normal sign-in", "deviceCodeFlow": "Device code flow", "authenticationTransfer": "Authentication transfer" }) }
-  ];
-  var SIM_DEFAULT = { app: "other", client: "browser", platform: "windows", join: "aad", owner: "company", compliant: "yes", srisk: "none", urisk: "none", flow: "none" };
-  var sim = {};
-  Object.keys(SIM_DEFAULT).forEach(function (k) { sim[k] = SIM_DEFAULT[k]; });
-  var LOCATION_NAMES = DATA.locations.map(function (l) { return l.DisplayName; });
-  // Named location display name -> true when the sign-in comes from it.
-  // The default is an ordinary sign-in from inside the trusted countries, away from the office network.
-  function defaultLocations() {
-    var d = {};
-    LOCATION_NAMES.forEach(function (n) { if (/TrustedCountries/i.test(n)) { d[n] = true; } });
-    return d;
-  }
-  var simLoc = defaultLocations();
-  function locationKey(map) { return LOCATION_NAMES.filter(function (n) { return map[n]; }).map(shortId).join("."); }
-
-  function deviceProps() {
-    var known = sim.join !== "none";
-    return {
-      deviceownership: known ? (sim.owner === "company" ? "Company" : "Personal") : null,
-      trusttype: { "aad": "AzureAD", "hybrid": "ServerAD", "reg": "Workplace", "none": null }[sim.join],
-      iscompliant: known && sim.compliant === "yes" ? "True" : "False"
-    };
-  }
-  // Evaluates the simple device filter rules used in this repository:
-  //   device.<property> -eq|-ne <value>, joined with -and / -or (no brackets).
-  // Returns null for anything else, and the policy is then reported as depending on the filter.
-  function evalRule(rule) {
-    var props = deviceProps(), unknown = false;
-    function term(t) {
-      var m = /^\s*device\.(\w+)\s+-(eq|ne)\s+"?([^"]+?)"?\s*$/i.exec(t);
-      if (!m || !(m[1].toLowerCase() in props)) { unknown = true; return false; }
-      var actual = props[m[1].toLowerCase()];
-      var equal = actual !== null && String(actual).toLowerCase() === m[3].toLowerCase();
-      return m[2].toLowerCase() === "eq" ? equal : !equal;
-    }
-    if (/[()]/.test(rule)) { return null; }
-    var result = rule.split(/\s+-or\s+/i).some(function (group) { return group.split(/\s+-and\s+/i).every(term); });
-    return unknown ? null : result;
-  }
-  // Returns { fails: [reason...], unsure: true|false } for one policy against the simulated sign-in.
-  function simulate(p) {
-    var L = p.view.lists, fails = [], unsure = false;
-    var app = SIM_APPS[sim.app];
-    if (app.action) { if (L.actions.indexOf(app.action) === -1) { fails.push("it does not target this user action"); } }
-    else if (L.actions.length || !L.apps.some(function (x) { return app.ids.indexOf(x) !== -1; })) { fails.push("it does not target this application"); }
-    if (L.clients.length && L.clients.indexOf("all") === -1 && L.clients.indexOf(sim.client) === -1) { fails.push("it applies to other client types"); }
-    if (L.inclPlat.length || L.exclPlat.length) {
-      var inc = L.inclPlat.map(function (x) { return x.toLowerCase(); }), exc = L.exclPlat.map(function (x) { return x.toLowerCase(); });
-      if (!((inc.indexOf("all") !== -1 || inc.indexOf(sim.platform) !== -1) && exc.indexOf(sim.platform) === -1)) { fails.push("it does not apply to this device platform"); }
-    }
-    if (L.inclLoc.length || L.exclLoc.length) {
-      var here = function (name) { return !!simLoc[name]; };
-      if (!(L.inclLoc.indexOf("All") !== -1 || L.inclLoc.some(here))) { fails.push("the sign-in is not from a location it includes"); }
-      else if (L.exclLoc.some(here)) { fails.push("the sign-in is from a location it excludes"); }
-    }
-    if (L.filter) {
-      var match = evalRule(L.filter.rule);
-      if (match === null) { unsure = true; }
-      else if ((L.filter.mode === "include") !== match) { fails.push("its device filter leaves this device out"); }
-    }
-    if (L.signIn.length && L.signIn.indexOf(sim.srisk) === -1) { fails.push("it applies at a different sign-in risk level"); }
-    if (L.userRisk.length && L.userRisk.indexOf(sim.urisk) === -1) { fails.push("it applies at a different user risk level"); }
-    if (L.flows.length && L.flows.indexOf(sim.flow) === -1) { fails.push("it applies to a different sign-in flow"); }
-    return { fails: fails, unsure: unsure };
-  }
-  function optionText(field) {
-    return field.options.filter(function (o) { return o.v === sim[field.key]; })[0].text;
-  }
-  function renderSimulator() {
-    var host = document.getElementById("sim-result");
-    var scenario = document.getElementById("sim-scenario");
-    host.textContent = "";
-    var persona = currentPersona();
-    if (!persona) {
-      scenario.textContent = "";
-      host.appendChild(h("div", { class: "verdict none" }, h("p", { class: "vhead", text: "Choose a persona" }), h("p", { text: "Pick who is signing in under \"View as\" at the top of this tab. The simulator then works out the result for that persona." })));
-      return;
-    }
-    var places = LOCATION_NAMES.filter(function (n) { return simLoc[n]; }).map(shortId);
-    scenario.textContent = "Scenario: " + persona.name + "; " + SIM_FIELDS.map(function (f) { return f.label.toLowerCase() + ": " + optionText(f); }).join("; ") +
-      "; named locations: " + (places.length ? places.join(", ") : "none") + "; " + (designState.tier === "core" ? "Core tier" : "all policies (Advanced)") + ".";
-
-    var scoped = designPolicies().filter(function (p) { return inScope(p, persona); });
-    var acting = [], idle = [];
-    scoped.forEach(function (p) { var r = simulate(p); (r.fails.length ? idle : acting).push({ p: p, r: r }); });
-    var blockers = acting.filter(function (x) { return outcome(x.p) === "block"; });
-    acting = blockers.concat(acting.filter(function (x) { return outcome(x.p) !== "block"; }));
-    var kind = blockers.length ? "block" : (acting.length ? "grant" : "none");
-    var box = h("div", { class: "verdict " + kind });
-    if (kind === "block") {
-      box.appendChild(h("p", { class: "vhead", text: "Blocked" }));
-      box.appendChild(h("p", { text: "The sign-in is blocked by " + blockers.length + (blockers.length === 1 ? " policy" : " policies") + ". A block always wins, whatever the other policies allow." }));
-    } else if (kind === "grant") {
-      box.appendChild(h("p", { class: "vhead", text: "Allowed, with requirements" }));
-      box.appendChild(h("p", { text: "No policy blocks this sign-in. Every requirement below must be met before access is given. Where more than one sign-in frequency applies, the shortest is used." }));
-    } else {
-      box.appendChild(h("p", { class: "vhead", text: "Allowed, no policy acts" }));
-      box.appendChild(h("p", { text: "No policy in the selected tier acts on this sign-in." }));
-    }
-    if (acting.length) {
-      var body = h("tbody", {});
-      acting.forEach(function (x) {
-        body.appendChild(h("tr", {},
-          h("td", {}, pchip(x.p, false)),
-          h("td", {}, h("div", { class: "ptitle", text: x.p.title }), x.r.unsure ? h("div", { class: "muted", text: "Depends on a device filter this simulator cannot evaluate." }) : null),
-          h("td", {}, tags(x.p.view.controls))));
-      });
-      box.appendChild(h("div", { class: "table-scroll" }, h("table", { class: "ref" }, h("thead", {}, h("tr", {}, h("th", { text: "Policy" }), h("th", { text: "What it is for" }), h("th", { text: "What it enforces" }))), body)));
-    }
-    if (idle.length) {
-      var list = h("ul", {});
-      idle.forEach(function (x) { list.appendChild(h("li", {}, pchip(x.p, false), " " + x.p.title + ": " + x.r.fails[0] + ".")); });
-      box.appendChild(h("details", {}, h("summary", { text: idle.length + " more " + (idle.length === 1 ? "policy has" : "policies have") + " this persona in scope but " + (idle.length === 1 ? "does" : "do") + " not act on this sign-in" }), list));
-    }
-    host.appendChild(box);
-  }
-  function buildSimulator() {
-    var host = document.getElementById("sim-fields");
-    SIM_FIELDS.forEach(function (f) {
-      var select = h("select", { id: "sim-" + f.key }, f.options.map(function (o) { return h("option", { value: o.v, text: o.text }); }));
-      select.addEventListener("change", function () { sim[f.key] = select.value; renderSimulator(); syncHash(); });
-      host.appendChild(h("div", { class: "sim-field" }, h("label", { for: "sim-" + f.key, text: f.label }), select));
-    });
-    var boxes = h("div", { class: "sim-locs" }, LOCATION_NAMES.map(function (name) {
-      var box = h("input", { type: "checkbox", "data-loc": name });
-      box.addEventListener("change", function () { simLoc[name] = box.checked; renderSimulator(); syncHash(); });
-      return h("label", { title: name }, box, h("span", { text: shortId(name) + " " + name.replace(/^[A-Z]{2}\d{2,3}-[A-Z]{2}-[A-Z]-/, "") }));
-    }));
-    host.appendChild(h("div", { class: "sim-field wide" }, h("div", { class: "lab", text: "The sign-in comes from a place inside these named locations (tick all that apply)" }), boxes));
-  }
-
   // ---- Control coverage -----------------------------------------------------------------
   function renderCoverage() {
     var all = designPolicies();
@@ -1697,7 +1508,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
 
   // ---- Design tab assembly --------------------------------------------------------------
   function renderDesign() {
-    renderFunnel(); renderSimulator(); renderCoverage(); renderMatrix(); renderChecks(); renderRollout(); renderRegister();
+    renderFunnel(); renderCoverage(); renderMatrix(); renderChecks(); renderRollout(); renderRegister();
     var persona = currentPersona();
     document.getElementById("cover-view").textContent = (persona ? persona.name : "All personas") + ", " + (designState.tier === "core" ? "Core tier" : "all policies (Advanced)");
     document.getElementById("cover-count").textContent = designPolicies().length + " in this view, " + POLICIES.length + " in the full set";
@@ -1705,15 +1516,11 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
   function syncControls() {
     Array.prototype.forEach.call(document.querySelectorAll("#pick-persona button.pick"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-value") || null) === designState.persona)); });
     Array.prototype.forEach.call(document.querySelectorAll("#pick-tier button.pick"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-value") === designState.tier)); });
-    SIM_FIELDS.forEach(function (f) { document.getElementById("sim-" + f.key).value = sim[f.key]; });
-    Array.prototype.forEach.call(document.querySelectorAll(".sim-locs input"), function (box) { box.checked = !!simLoc[box.getAttribute("data-loc")]; });
   }
   function designQuery() {
     var q = [];
     if (designState.persona) { q.push("persona=" + designState.persona); }
     if (designState.tier === "core") { q.push("tier=core"); }
-    Object.keys(SIM_DEFAULT).forEach(function (k) { if (sim[k] !== SIM_DEFAULT[k]) { q.push(k + "=" + encodeURIComponent(sim[k])); } });
-    if (locationKey(simLoc) !== locationKey(defaultLocations())) { q.push("loc=" + (locationKey(simLoc) || "none")); }
     return q.join("&");
   }
   function designActive() { return !document.getElementById("tab-design").hidden; }
@@ -1727,11 +1534,6 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     query.split("&").forEach(function (pair) { var i = pair.indexOf("="); if (i > 0) { seen[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1)); } });
     designState.persona = PERSONAS.some(function (x) { return x.key === seen.persona; }) ? seen.persona : null;
     designState.tier = seen.tier === "core" ? "core" : "all";
-    SIM_FIELDS.forEach(function (f) {
-      sim[f.key] = f.options.some(function (o) { return o.v === seen[f.key]; }) ? seen[f.key] : SIM_DEFAULT[f.key];
-    });
-    simLoc = seen.loc === undefined ? defaultLocations() : {};
-    (seen.loc || "").split(".").forEach(function (id) { LOCATION_NAMES.forEach(function (n) { if (id && shortId(n) === id) { simLoc[n] = true; } }); });
   }
 
   function buildDesign() {
@@ -1755,7 +1557,6 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     }
     picker("pick-persona", [{ value: null, text: "All personas" }].concat(PERSONAS.map(function (x) { return { value: x.key, text: x.name }; })), "persona");
     picker("pick-tier", [{ value: "all", text: "All policies (Advanced)" }, { value: "core", text: "Core only" }], "tier");
-    buildSimulator();
     buildTenant();
 
     // Contents, version stamp and cover page
