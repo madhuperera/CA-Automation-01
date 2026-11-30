@@ -249,6 +249,7 @@ button.pick[aria-pressed="true"] { background: var(--accent); border-color: var(
 a.pchip {
   display: inline-block; font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-decoration: none;
   border-radius: 6px; padding: 2px 7px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  white-space: nowrap; overflow-wrap: normal;
 }
 a.pchip.block { background: var(--block-soft); border-color: transparent; color: var(--block); }
 a.pchip.grant { background: var(--grant-soft); border-color: transparent; color: var(--grant); }
@@ -283,8 +284,55 @@ table.checks td:first-child, table.register td:first-child { font-family: inheri
 .pass { color: var(--grant); font-weight: 700; white-space: nowrap; }
 .warn { color: var(--block); font-weight: 700; white-space: nowrap; }
 table.register { min-width: 980px; }
-table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); }
+table.register td:last-child, table.register td:last-child .tag { white-space: nowrap; overflow-wrap: normal; }
+table.ref td.rid { white-space: nowrap; overflow-wrap: normal; border-left: 4px solid var(--cat); }
 .print-only { display: none; }
+
+/* ---- Design tab: document furniture ---- */
+#tab-design { counter-reset: dsec; }
+#tab-design section { scroll-margin-top: 150px; }
+#tab-design section > h2::before { counter-increment: dsec; content: counter(dsec) ". "; color: var(--muted); }
+.notice {
+  border: 1px solid var(--border); border-left: 4px solid var(--session); border-radius: 8px;
+  background: var(--session-soft); padding: 10px 14px; margin: 14px 0 0; max-width: 100ch;
+}
+.notice h3 { margin: 0 0 6px !important; }
+.notice ul { margin: 0; padding-left: 20px; }
+.notice li { margin-bottom: 4px; }
+.picker.sticky { position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+.picker .row-end { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 10px; }
+.picker .row-end .persona-note { margin: 0; flex: 1 1 320px; }
+.copied { color: var(--grant); font-size: 12.5px; }
+.cover, .toc-print { display: none; }
+.doc-meta { color: var(--muted); font-size: 12.5px; margin: 6px 0 0; }
+
+/* ---- Coverage, rollout, tenant ---- */
+table.coverage { min-width: 860px; }
+table.coverage th.pcell, table.coverage td.pcell { width: 13%; }
+table.coverage td.none { color: var(--muted); }
+table.rollout { min-width: 820px; }
+table.rollout td:first-child, table.tenant td:first-child, table.coverage td:first-child { font-family: inherit; font-size: inherit; }
+.dropzone {
+  border: 2px dashed var(--border); border-radius: 10px; background: var(--surface); padding: 16px;
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
+}
+.dropzone.over { border-color: var(--accent); background: var(--accent-soft); }
+.dropzone input[type="file"] { font: inherit; font-size: 13px; color: var(--text); max-width: 100%; }
+.tenant-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.tag.failed { background: var(--block-soft); border-color: transparent; color: var(--block); font-weight: 600; }
+.tag.created { background: var(--grant-soft); border-color: transparent; color: var(--grant); font-weight: 600; }
+.tag.skipped { background: var(--session-soft); border-color: transparent; color: var(--session); font-weight: 600; }
+.tag.updated { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+
+/* ---- Policy detail drawer ---- */
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); z-index: 20; overflow-y: auto;
+  background: var(--surface); border-left: 1px solid var(--border); box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18); padding: 14px 16px 24px;
+}
+.drawer-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
+.drawer-head h3 { margin: 0; font-size: 17px; }
+.drawer .detail-grid { grid-template-columns: minmax(0, 1fr); }
+.drawer .pname { margin: 2px 0 8px; }
 
 /* Screen only: a printed page is narrower than this breakpoint and must keep the funnel shape. */
 @media screen and (max-width: 900px) {
@@ -292,6 +340,7 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
   .plink { width: auto; flex-direction: row; gap: 8px; }
   .fbar { clip-path: none; border-radius: 8px 8px 0 0; padding: 8px 12px; }
   .fbar, .fbody { width: 100%; }
+  .picker.sticky { position: static; }
 }
 
 @media (max-width: 640px) {
@@ -300,6 +349,12 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
   tr.detail > td { padding-left: 14px; }
 }
 @page { size: A4 landscape; margin: 12mm; }
+@page design {
+  size: A4 portrait; margin: 16mm 14mm 18mm;
+  @bottom-left { content: "Conditional Access Design"; font: 9px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color: #33415a; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 9px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color: #33415a; }
+}
+@page designwide { size: A4 landscape; margin: 12mm; }
 @media print {
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   :root, :root[data-theme="dark"] {
@@ -313,7 +368,7 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
   }
   body { font-size: 11px; }
   .wrap { max-width: none; padding: 0; }
-  .filters, .toolbar button, nav.jump, nav.tabs, .picker, .caret, .theme-toggle { display: none; }
+  .filters, .toolbar button, nav.jump, nav.tabs, .picker, .caret, .theme-toggle, .drawer, .dropzone, .screen-only { display: none !important; }
   .print-only { display: block; }
   .table-scroll { overflow: visible; }
   table.policies, table.ref { min-width: 0; }
@@ -326,6 +381,18 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
   .fstage, .pcol, .prose li, table.matrix tr, table.checks tr, table.register tr { page-break-inside: avoid; }
   #tab-design h3 { page-break-after: avoid; }
   a.pchip.dim { opacity: 0.35; }
+  #tab-design { page: design; }
+  #tab-design #design-register, #tab-design #design-rollout { page: designwide; }
+  body.design-active header.top, body.design-active footer { display: none; }
+  .cover { display: block; page-break-after: always; padding-top: 60mm; }
+  .cover h1 { font-size: 34px; margin: 0 0 6px; }
+  .cover .sub { font-size: 15px; color: var(--muted); margin: 0 0 28mm; }
+  .cover table { width: 100%; }
+  .cover th { width: 34%; background: var(--surface-2); font-size: 11px; text-transform: none; letter-spacing: 0; }
+  .toc-print { display: block; page-break-after: always; }
+  .toc-print ol { padding-left: 22px; font-size: 13px; line-height: 2; }
+  .notice { page-break-inside: avoid; }
+  #design-tenant.empty-tenant { display: none; }
   .pgrid { gap: 5px; }
   .plink { width: 84px; font-size: 10px; padding: 4px; }
   .pcol { padding: 6px 7px 7px; }
@@ -415,20 +482,54 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
   </div>
 
   <div id="tab-design" role="tabpanel" aria-labelledby="tabbtn-design" hidden>
+    <div class="cover">
+      <h1>Conditional Access Design</h1>
+      <p class="sub">Baseline policy set for Microsoft Entra ID</p>
+      <table>
+        <tbody>
+          <tr><th>Document</th><td>Conditional Access Design</td></tr>
+          <tr><th>Policy set version</th><td id="cover-version"></td></tr>
+          <tr><th>Generated</th><td id="cover-date"></td></tr>
+          <tr><th>View printed</th><td id="cover-view"></td></tr>
+          <tr><th>Policies</th><td id="cover-count"></td></tr>
+          <tr><th>Deployment state</th><td>Every policy is created in report-only mode</td></tr>
+          <tr><th>Source</th><td id="cover-source"></td></tr>
+          <tr><th>Author</th><td>Madhu Perera</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="toc-print">
+      <h2>Contents</h2>
+      <ol id="toc-print"></ol>
+    </div>
+
+    <div class="picker sticky" id="view-bar">
+      <div class="filter-row"><div class="label">View as</div><div class="chips" id="pick-persona"></div></div>
+      <div class="filter-row"><div class="label">Tier</div><div class="chips" id="pick-tier"></div></div>
+      <div class="row-end">
+        <p class="persona-note" id="persona-note"></p>
+        <button class="link" id="copy-link" type="button">Copy a link to this view</button>
+        <span class="copied" id="copied" aria-live="polite"></span>
+      </div>
+    </div>
+    <nav class="jump screen-only" id="toc-screen" aria-label="On this tab"></nav>
+    <p class="doc-meta" id="doc-meta"></p>
+
+    <section id="design-summary">
+      <h2>Summary</h2>
+      <div class="prose" id="design-summary-text"></div>
+      <div class="notice" id="design-notice"></div>
+    </section>
+
     <section id="design-intro">
-      <h2>Conditional Access design</h2>
-      <p class="section-note">How the policies work together. The funnel, persona views, matrix, checks and register on this tab are generated from the policy scripts. Use the browser's print function on this tab to save the design as a PDF.</p>
+      <h2>Design model</h2>
+      <p class="section-note">How the policies work together. The funnel, coverage, matrix, checks, rollout view and register on this tab are generated from the policy scripts.</p>
       <div class="prose" id="design-before"></div>
     </section>
 
     <section id="design-funnel" class="break">
       <h2>Policy funnel</h2>
-      <p class="section-note">A sign-in passes through the stages from top to bottom. Pick a persona to see which policies have it in scope; the other policies are dimmed. Select a policy to open it in the catalogue.</p>
-      <div class="picker">
-        <div class="filter-row"><div class="label">Persona</div><div class="chips" id="pick-persona"></div></div>
-        <div class="filter-row"><div class="label">Tier</div><div class="chips" id="pick-tier"></div></div>
-        <p class="persona-note" id="persona-note"></p>
-      </div>
+      <p class="section-note">A sign-in passes through the stages from top to bottom. Choose a persona in the bar above to see which policies have it in scope; the other policies are dimmed. Select a policy to see its detail.</p>
       <p class="print-only" id="persona-print"></p>
       <div class="funnel" id="funnel"></div>
       <div class="legend">
@@ -440,7 +541,14 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
     </section>
 
     <section id="design-personas">
+      <h2>Personas</h2>
       <div class="prose" id="design-after-personas"></div>
+    </section>
+
+    <section id="design-coverage" class="break">
+      <h2>Control coverage</h2>
+      <p class="section-note">Which policies deliver each control to each persona. An empty cell means no policy in the selected tier applies that control to that persona.</p>
+      <div class="table-scroll"><table class="ref coverage"><thead id="coverage-head"></thead><tbody id="coverage-body"></tbody></table></div>
     </section>
 
     <section id="design-matrix" class="break">
@@ -456,7 +564,25 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
     </section>
 
     <section id="design-narrative">
+      <h2>Design notes</h2>
       <div class="prose" id="design-after"></div>
+    </section>
+
+    <section id="design-rollout" class="break">
+      <h2>Rollout and prerequisites</h2>
+      <p class="section-note" id="rollout-note"></p>
+      <div class="table-scroll"><table class="ref rollout"><thead><tr><th>Policy</th><th>Design intent</th><th>Prerequisites beyond Entra ID P1</th><th>Controls</th></tr></thead><tbody id="rollout-body"></tbody></table></div>
+    </section>
+
+    <section id="design-tenant" class="empty-tenant">
+      <h2>Tenant deployment status</h2>
+      <p class="section-note">Load a deployment report (<code>CA-Deployment_*.csv</code>, written by <code>main_script.ps1</code>) to see what the last run did in that tenant. The file is read in this browser only. Nothing is uploaded or stored, and the status disappears when the page is reloaded.</p>
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="tenant-file" accept=".csv,text/csv" aria-label="Deployment report CSV file">
+        <span class="muted">or drop the file here</span>
+        <button class="link" id="tenant-clear" type="button" hidden>Clear the loaded report</button>
+      </div>
+      <div id="tenant-result"></div>
     </section>
 
     <section id="design-register" class="break">
@@ -465,6 +591,14 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
       <div class="table-scroll"><table class="ref register"><thead><tr><th>Policy</th><th>Design intent</th><th>Applies to</th><th>Target</th><th>Conditions</th><th>Controls</th><th>Tier</th></tr></thead><tbody id="register-body"></tbody></table></div>
     </section>
   </div>
+
+  <aside class="drawer" id="drawer" aria-label="Policy detail" hidden>
+    <div class="drawer-head">
+      <h3 id="drawer-title"></h3>
+      <button class="theme-toggle" id="drawer-close" type="button">Close</button>
+    </div>
+    <div id="drawer-body"></div>
+  </aside>
 
   <footer>
     Generated by <code>scripts/build_policy_catalogue.ps1</code> from the policy scripts. Do not edit this page by hand; re-run the script after changing a policy.
@@ -995,12 +1129,17 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
       note: "A guest who holds one of the listed admin roles in this tenant. The guest policies and the admin policies stack: all of them must be satisfied." },
     { key: "sp", name: "Service provider user", short: "Service provider user", guest: "serviceProvider", role: false, groups: [],
       note: "A user from a service provider tenant working in this tenant." },
-    { key: "bg", name: "Break-glass account", short: "Break-glass account", guest: null, role: true, groups: BG_GROUPS,
+    { key: "bg", name: "Break-glass account", short: "Break-glass account", guest: null, role: true, groups: BG_GROUPS, eachGroup: true,
       note: "An emergency access account. It is a member of a break-glass group and holds an admin role. Each account is covered by its own break-glass policy; both are shown." }
   ];
   var designState = { persona: null, tier: "all" };
 
   function inScope(p, persona) {
+    // A break-glass persona stands for either account. Each account is in one group only, so the
+    // groups are evaluated one at a time: a policy is in scope if it is in scope for either account.
+    if (persona.eachGroup && persona.groups.length > 1) {
+      return persona.groups.some(function (g) { return inScope(p, { guest: persona.guest, role: persona.role, groups: [g] }); });
+    }
     var L = p.view.lists;
     function inGroups(list) { return list.some(function (g) { return persona.groups.indexOf(g) !== -1; }); }
     var included = L.includeUsers.indexOf("All") !== -1 ||
@@ -1205,29 +1344,250 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
     });
   }
 
-  function renderDesign() { renderFunnel(); renderMatrix(); renderChecks(); renderRegister(); }
+  // ---- Control coverage -----------------------------------------------------------------
+  function renderCoverage() {
+    var all = designPolicies();
+    var head = document.getElementById("coverage-head"), body = document.getElementById("coverage-body");
+    head.textContent = ""; body.textContent = "";
+    head.appendChild(h("tr", {}, h("th", { text: "Control" }), PERSONAS.map(function (x) {
+      return h("th", { class: "pcell" + (x.key === designState.persona ? " sel" : ""), text: x.short });
+    })));
+    var controls = uniq([].concat.apply([], all.map(function (p) { return p.view.facets.control; })));
+    function total(c) { return all.filter(function (p) { return p.view.facets.control.indexOf(c) !== -1; }).length; }
+    controls.sort(function (x, y) { return total(y) - total(x) || (x < y ? -1 : 1); });
+    controls.forEach(function (c) {
+      body.appendChild(h("tr", {}, h("td", { text: c }), PERSONAS.map(function (x) {
+        var list = all.filter(function (p) { return p.view.facets.control.indexOf(c) !== -1 && inScope(p, x); });
+        return h("td", { class: "pcell" + (list.length ? "" : " none") + (x.key === designState.persona ? " sel" : "") },
+          list.length ? h("div", { class: "pchips" }, list.map(function (p) { return pchip(p, false); })) : "None");
+      })));
+    });
+  }
+
+  // ---- Rollout and prerequisites --------------------------------------------------------
+  function prerequisites(p) {
+    var L = p.view.lists, out = [];
+    var builtIn = arr(get(p.definition || {}, "grantControls.builtInControls"));
+    if (p.requiresP2) { out.push("Entra ID P2 licence"); }
+    if (builtIn.indexOf("compliantDevice") !== -1 || builtIn.indexOf("compliantApplication") !== -1) { out.push("Microsoft Intune"); }
+    if (builtIn.indexOf("domainJoinedDevice") !== -1) { out.push("Hybrid joined devices"); }
+    if (L.filter) { out.push("Devices known to Microsoft Entra"); }
+    if (get(L.session, "secureSignInSession.isEnabled")) { out.push("Registered or joined Windows devices"); }
+    uniq(L.inclLoc.concat(L.exclLoc).filter(function (l) { return l !== "All"; })).forEach(function (l) { out.push({ text: "Named location " + shortId(l), title: l }); });
+    if (p.view.strength) {
+      if (!p.view.strength.builtIn) { out.push({ text: "Custom strength " + shortId(p.view.strength.name), title: p.view.strength.name }); }
+      else if (/000[34]$/.test(p.view.strength.id)) { out.push("Users registered for " + p.view.strength.name.replace(" MFA", "") + " methods"); }
+    }
+    arr(DATA.servicePrincipals).forEach(function (sp) {
+      if (arr(sp.RequiredBy).indexOf(p.id) !== -1) { out.push({ text: "Service principal: " + sp.DisplayName, title: sp.AppId }); }
+    });
+    if (L.inclGroups.length) { out.push("Break-glass account in its group"); }
+    return out;
+  }
+  function renderRollout() {
+    var all = POLICIES.filter(function (p) { return !p.error; });
+    var core = all.filter(function (p) { return p.tier === "Core"; }), adv = all.filter(function (p) { return p.tier !== "Core"; });
+    document.getElementById("rollout-note").textContent = "The policy set is rolled out in two phases. Phase 1 is the Core tier (" + core.length + " policies). Phase 2 adds the " + adv.length +
+      " policies of the Advanced tier. Every policy needs Microsoft Entra ID P1; anything further is listed against the policy.";
+    var body = document.getElementById("rollout-body");
+    body.textContent = "";
+    [["Phase 1: Core", core], ["Phase 2: Advanced additions", adv]].forEach(function (phase) {
+      if (designState.tier === "core" && phase[1] === adv) { return; }
+      body.appendChild(h("tr", { class: "group" }, h("td", { colspan: "4" }, phase[0], h("span", { class: "range", text: phase[1].length + " policies" }))));
+      phase[1].forEach(function (p) {
+        var pre = prerequisites(p);
+        body.appendChild(h("tr", { class: "cat-" + slug(p.category) },
+          h("td", { class: "rid" }, pchip(p, false)),
+          h("td", {}, h("div", { class: "ptitle", text: p.title })),
+          h("td", {}, pre.length ? tags(pre) : h("span", { class: "muted", text: "None" })),
+          h("td", {}, tags(p.view.controls))));
+      });
+    });
+  }
+
+  // ---- Tenant deployment status (read locally, never uploaded) --------------------------
+  var tenantRows = null;
+  function parseCsv(text) {
+    var rows = [], row = [], field = "", quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (quoted) {
+        if (ch === '"') { if (text.charAt(i + 1) === '"') { field += '"'; i++; } else { quoted = false; } }
+        else { field += ch; }
+      } else if (ch === '"') { quoted = true; }
+      else if (ch === ",") { row.push(field); field = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text.charAt(i + 1) === "\n") { i++; }
+        row.push(field); field = "";
+        if (row.length > 1 || row[0] !== "") { rows.push(row); }
+        row = [];
+      } else { field += ch; }
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+  function loadTenantReport(text) {
+    var rows = parseCsv(text.replace(/^﻿/, ""));
+    var header = (rows.shift() || []).map(function (x) { return x.trim().toLowerCase(); });
+    var col = { type: header.indexOf("type"), name: header.indexOf("name"), action: header.indexOf("action"), reason: header.indexOf("reason") };
+    if (col.type === -1 || col.name === -1 || col.action === -1) { tenantRows = { error: "This file does not look like a deployment report. It needs Type, Name and Action columns." }; }
+    else { tenantRows = { rows: rows.map(function (r) { return { type: r[col.type] || "", name: r[col.name] || "", action: r[col.action] || "", reason: col.reason === -1 ? "" : (r[col.reason] || "") }; }) }; }
+    renderTenant();
+  }
+  function renderTenant() {
+    var host = document.getElementById("tenant-result");
+    var section = document.getElementById("design-tenant");
+    host.textContent = "";
+    document.getElementById("tenant-clear").hidden = !tenantRows;
+    section.className = tenantRows && tenantRows.rows ? "" : "empty-tenant";
+    if (!tenantRows) { return; }
+    if (tenantRows.error) { host.appendChild(h("p", { class: "error", text: tenantRows.error })); return; }
+    function cls(action) { return { "created": "created", "updated": "updated", "skipped": "skipped", "failed": "failed" }[action.toLowerCase()] || ""; }
+    var byId = {};
+    tenantRows.rows.forEach(function (r) { var m = /^(CA\d{3})\b/.exec(r.name); if (m && /policy/i.test(r.type)) { byId[m[1]] = r; } });
+    var counts = {};
+    tenantRows.rows.forEach(function (r) { var k = r.type + ": " + r.action; counts[k] = (counts[k] || 0) + 1; });
+    host.appendChild(h("div", { class: "tenant-summary" }, Object.keys(counts).sort().map(function (k) { return tag(k + " " + counts[k], cls(k.split(": ")[1] || "")); })));
+    var body = h("tbody", {});
+    POLICIES.forEach(function (p) {
+      var r = byId[p.id];
+      body.appendChild(h("tr", {},
+        h("td", {}, pchip(p, false), " ", h("span", { text: p.title })),
+        h("td", {}, r ? tag(r.action, cls(r.action)) : h("span", { class: "muted", text: "Not in this run" })),
+        h("td", { text: r ? r.reason : (p.tier === "Core" ? "" : "Advanced tier policy; not deployed by a Core mode run") })));
+    });
+    host.appendChild(h("div", { class: "table-scroll" }, h("table", { class: "ref tenant" }, h("thead", {}, h("tr", {}, h("th", { text: "Policy" }), h("th", { text: "Last run" }), h("th", { text: "Reason" }))), body)));
+    var others = tenantRows.rows.filter(function (r) { return !/policy/i.test(r.type) && /failed|skipped/i.test(r.action); });
+    if (others.length) {
+      var obody = h("tbody", {});
+      others.forEach(function (r) { obody.appendChild(h("tr", {}, h("td", { text: r.type }), h("td", { text: r.name }), h("td", {}, tag(r.action, cls(r.action))), h("td", { text: r.reason }))); });
+      host.appendChild(h("h3", { text: "Supporting objects that were skipped or failed" }));
+      host.appendChild(h("div", { class: "table-scroll" }, h("table", { class: "ref tenant" }, h("thead", {}, h("tr", {}, h("th", { text: "Type" }), h("th", { text: "Name" }), h("th", { text: "Last run" }), h("th", { text: "Reason" }))), obody)));
+    }
+  }
+  function buildTenant() {
+    var input = document.getElementById("tenant-file"), zone = document.getElementById("dropzone");
+    function read(file) {
+      if (!file) { return; }
+      var reader = new FileReader();
+      reader.onload = function () { loadTenantReport(String(reader.result || "")); };
+      reader.readAsText(file);
+    }
+    input.addEventListener("change", function () { read(input.files[0]); });
+    zone.addEventListener("dragover", function (e) { e.preventDefault(); zone.className = "dropzone over"; });
+    zone.addEventListener("dragleave", function () { zone.className = "dropzone"; });
+    zone.addEventListener("drop", function (e) { e.preventDefault(); zone.className = "dropzone"; read(e.dataTransfer.files[0]); });
+    document.getElementById("tenant-clear").addEventListener("click", function () { tenantRows = null; input.value = ""; renderTenant(); });
+  }
+
+  // ---- Policy detail drawer -------------------------------------------------------------
+  var drawer = document.getElementById("drawer");
+  function openDrawer(id) {
+    var p = POLICIES.filter(function (x) { return x.id === id; })[0];
+    if (!p) { return; }
+    document.getElementById("drawer-title").textContent = p.id + " " + p.title;
+    var bodyHost = document.getElementById("drawer-body");
+    bodyHost.textContent = "";
+    bodyHost.appendChild(h("div", { class: "pname", text: p.displayName }));
+    bodyHost.appendChild(h("div", { class: "tags" }, tag(p.category), tag(p.tier, p.tier === "Core" ? "tier-core" : ""), p.view.controls.map(function (c) { return tag(c.text, c.cls); })));
+    var cell = detailRow(p).firstChild;
+    while (cell.firstChild) { bodyHost.appendChild(cell.firstChild); }
+    drawer.hidden = false;
+    document.getElementById("drawer-close").focus();
+  }
+  function closeDrawer() { drawer.hidden = true; }
+  document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !drawer.hidden) { closeDrawer(); } });
+  document.getElementById("tab-design").addEventListener("click", function (e) {
+    var chip = e.target.closest ? e.target.closest("a.pchip") : null;
+    if (chip) { e.preventDefault(); openDrawer(chip.getAttribute("href").replace(/^#/, "")); }
+  });
+  drawer.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if (a && /^#CA\d{3}$/.test(a.getAttribute("href") || "")) { closeDrawer(); }
+  });
+
+  // ---- Design tab assembly --------------------------------------------------------------
+  function renderDesign() {
+    renderFunnel(); renderCoverage(); renderMatrix(); renderChecks(); renderRollout(); renderRegister();
+    var persona = currentPersona();
+    document.getElementById("cover-view").textContent = (persona ? persona.name : "All personas") + ", " + (designState.tier === "core" ? "Core tier" : "all policies (Advanced)");
+    document.getElementById("cover-count").textContent = designPolicies().length + " in this view, " + POLICIES.length + " in the full set";
+  }
+  function syncControls() {
+    Array.prototype.forEach.call(document.querySelectorAll("#pick-persona button.pick"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-value") || null) === designState.persona)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#pick-tier button.pick"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-value") === designState.tier)); });
+  }
+  function designQuery() {
+    var q = [];
+    if (designState.persona) { q.push("persona=" + designState.persona); }
+    if (designState.tier === "core") { q.push("tier=core"); }
+    return q.join("&");
+  }
+  function designActive() { return !document.getElementById("tab-design").hidden; }
+  function syncHash() {
+    if (!designActive()) { return; }
+    var q = designQuery();
+    try { history.replaceState(null, "", "#design" + (q ? "?" + q : "")); } catch (e) { }
+  }
+  function applyQuery(query) {
+    var seen = {};
+    query.split("&").forEach(function (pair) { var i = pair.indexOf("="); if (i > 0) { seen[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1)); } });
+    designState.persona = PERSONAS.some(function (x) { return x.key === seen.persona; }) ? seen.persona : null;
+    designState.tier = seen.tier === "core" ? "core" : "all";
+  }
 
   function buildDesign() {
     var sections = arr(DESIGN.Sections);
-    prose(document.getElementById("design-before"), sections.filter(function (x) { return x.Position === "Before"; }));
-    prose(document.getElementById("design-after-personas"), sections.filter(function (x) { return x.Position !== "Before" && x.Id === "personas"; }));
-    prose(document.getElementById("design-after"), sections.filter(function (x) { return x.Position !== "Before" && x.Id !== "personas"; }));
+    function at(pos) { return sections.filter(function (x) { return x.Position === pos; }); }
+    prose(document.getElementById("design-summary-text"), at("Summary"));
+    prose(document.getElementById("design-notice"), at("Notice"));
+    prose(document.getElementById("design-before"), at("Before"));
+    prose(document.getElementById("design-after-personas"), at("After").filter(function (x) { return x.Id === "personas"; }));
+    prose(document.getElementById("design-after"), at("After").filter(function (x) { return x.Id !== "personas"; }));
+    var personaHost = document.getElementById("design-after-personas");
+    if (personaHost.firstChild && personaHost.firstChild.tagName === "H3") { personaHost.removeChild(personaHost.firstChild); }
 
     function picker(hostId, options, stateKey) {
       var host = document.getElementById(hostId);
       options.forEach(function (o) {
-        var b = h("button", { class: "pick", type: "button", "aria-pressed": String(designState[stateKey] === o.value), text: o.text });
-        b.addEventListener("click", function () {
-          designState[stateKey] = o.value;
-          Array.prototype.forEach.call(host.querySelectorAll("button.pick"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-          renderDesign();
-        });
+        var b = h("button", { class: "pick", type: "button", "data-value": o.value || "", text: o.text });
+        b.addEventListener("click", function () { designState[stateKey] = o.value; syncControls(); renderDesign(); syncHash(); });
         host.appendChild(b);
       });
     }
     picker("pick-persona", [{ value: null, text: "All personas" }].concat(PERSONAS.map(function (x) { return { value: x.key, text: x.name }; })), "persona");
     picker("pick-tier", [{ value: "all", text: "All policies (Advanced)" }, { value: "core", text: "Core only" }], "tier");
+    buildTenant();
+
+    // Contents, version stamp and cover page
+    var meta = DATA.meta || {};
+    var version = meta.fingerprint ? meta.fingerprint : "not stamped";
+    var screenToc = document.getElementById("toc-screen"), printToc = document.getElementById("toc-print");
+    Array.prototype.forEach.call(document.querySelectorAll("#tab-design section"), function (sec) {
+      var title = sec.querySelector("h2");
+      if (!title) { return; }
+      screenToc.appendChild(h("a", { href: "#" + sec.id, text: title.textContent }));
+      if (sec.id !== "design-tenant") { printToc.appendChild(h("li", { text: title.textContent })); }
+    });
+    var docMeta = document.getElementById("doc-meta");
+    docMeta.appendChild(document.createTextNode("Policy set version " + version + (meta.generated ? ", generated " + meta.generated : "") + ". "));
+    docMeta.appendChild(h("span", { class: "screen-only", text: "To save this tab as a document, use the browser's print function and choose Save as PDF." }));
+    document.getElementById("cover-version").textContent = version;
+    document.getElementById("cover-date").textContent = meta.generated || "";
+    document.getElementById("cover-source").textContent = DATA.repositoryUrl;
+
+    document.getElementById("copy-link").addEventListener("click", function () {
+      syncHash();
+      var done = document.getElementById("copied");
+      function say(text) { done.textContent = text; setTimeout(function () { done.textContent = ""; }, 4000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(location.href).then(function () { say("Link copied"); }, function () { say("Copy the address from the address bar"); });
+      } else { say("Copy the address from the address bar"); }
+    });
+    syncControls();
     renderDesign();
+    renderTenant();
   }
 
   // ---- Tabs -----------------------------------------------------------------------------
@@ -1236,10 +1596,15 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
       document.getElementById("tab-" + t).hidden = (t !== name);
       document.getElementById("tabbtn-" + t).setAttribute("aria-selected", String(t === name));
     });
+    document.body.className = name === "design" ? "design-active" : "";
+    if (name !== "design") { closeDrawer(); }
   }
   function routeFromHash() {
-    var id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    var raw = location.hash.replace(/^#/, "");
+    var cut = raw.indexOf("?");
+    var id = decodeURIComponent(cut === -1 ? raw : raw.slice(0, cut));
     if (id === "design" || /^design-/.test(id)) {
+      if (cut !== -1) { applyQuery(raw.slice(cut + 1)); syncControls(); renderDesign(); }
       showTab("design");
       var target = id === "design" ? null : document.getElementById(id);
       if (target) { target.scrollIntoView({ block: "start" }); }
@@ -1250,7 +1615,10 @@ table.register td.rid { white-space: nowrap; border-left: 4px solid var(--cat); 
     var section = id && !POLICIES.some(function (p) { return p.id === id; }) ? document.getElementById(id) : null;
     if (section) { section.scrollIntoView({ block: "start" }); }
   }
-  document.getElementById("tabbtn-design").addEventListener("click", function () { location.hash = "design"; });
+  document.getElementById("tabbtn-design").addEventListener("click", function () {
+    var q = designQuery();
+    location.hash = "design" + (q ? "?" + q : "");
+  });
   document.getElementById("tabbtn-catalogue").addEventListener("click", function () {
     if (location.hash) { history.replaceState(null, "", location.pathname + location.search); }
     showTab("catalogue");

@@ -281,6 +281,11 @@ $adminUnitJson = @(foreach ($file in (Get-DataFiles "data\admin_units"))
     ConvertTo-CompactJson (ConvertTo-SortedData -Value (Import-PowerShellDataFile -Path $file.FullName))
 })
 
+$servicePrincipalJson = @(foreach ($file in (Get-DataFiles "data\service_principals"))
+{
+    ConvertTo-CompactJson (ConvertTo-SortedData -Value (Import-PowerShellDataFile -Path $file.FullName))
+})
+
 # Narrative for the Design tab. Everything else on that tab is derived from the policies above.
 $designPath = Join-Path $repoRoot "data\design\design.psd1"
 $designData = if (Test-Path -LiteralPath $designPath) { Import-PowerShellDataFile -Path $designPath } else { @{ Sections = @() } }
@@ -298,9 +303,28 @@ $data = @(
     '"strengths":[' + $newLine + ($strengthJson -join ",$newLine") + $newLine + "],"
     '"contexts":[' + $newLine + ($contextJson -join ",$newLine") + $newLine + "],"
     '"adminUnits":[' + $newLine + ($adminUnitJson -join ",$newLine") + $newLine + "],"
+    '"servicePrincipals":[' + $newLine + ($servicePrincipalJson -join ",$newLine") + $newLine + "],"
     '"design":' + $designJson
     "}"
 ) -join $newLine
+
+# ---- Version stamp -------------------------------------------------------------------------
+# The fingerprint is a short hash of the catalogue data, so it changes only when a policy, a
+# supporting object or the design text changes. The date is kept from the existing page while
+# the fingerprint is unchanged, so regenerating without changes leaves the page identical.
+$sha = [System.Security.Cryptography.SHA256]::Create()
+$fingerprint = (-join ($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($data)) | ForEach-Object { $_.ToString("x2") })).Substring(0, 8)
+$generated = Get-Date -Format "yyyy-MM-dd"
+if (Test-Path -LiteralPath $OutputPath)
+{
+    $existingPage = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $OutputPath).Path)
+    $existingMeta = [regex]::Match($existingPage, '"meta":\{"fingerprint":"([0-9a-f]{8})","generated":"(\d{4}-\d{2}-\d{2})"\}')
+    if ($existingMeta.Success -and $existingMeta.Groups[1].Value -eq $fingerprint)
+    {
+        $generated = $existingMeta.Groups[2].Value
+    }
+}
+$data = $data.Substring(0, $data.Length - 1) + ',"meta":{"fingerprint":"' + $fingerprint + '","generated":"' + $generated + '"}' + $newLine + "}"
 
 if ($data.Contains("<"))
 {
