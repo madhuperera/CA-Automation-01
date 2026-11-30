@@ -6,6 +6,7 @@
 |-----------|-------|
 | **Policy ID** | CA200 |
 | **Display Name** | CA200-O365:RequireAppProtectionPolicy-For:AllUsers-When:OnMobileDevices |
+| **Scope note** | The display name says `AllUsers` for historical reasons and is not changed, because the name identifies the policy in a tenant. The policy applies to internal users only |
 | **State** | Reporting Only (`enabledForReportingButNotEnforced`) |
 | **Category** | Device Management - Mobile Security |
 
@@ -29,11 +30,12 @@ App protection policies allow organization data on personal devices to be encryp
 ## Policy Conditions
 
 ### Users
-- **Scope**: All Users
+- **Scope**: All Users (internal users only, after the exclusions below)
 - **Exclusions**: 
   - `EID-SEC-U-A-CAP-CA200-Exclude` (exceptions for unmanaged devices)
   - Break-glass admin groups
   - Guests/external users (by design)
+  - Privileged admin roles (15 built-in admin role IDs, the same set as other Internal policies). No admin policy requires app protection at present
 
 ### Applications
 - **Scope**: Microsoft Office 365 (Teams, Excel, Word, PowerPoint, OneDrive, Outlook)
@@ -242,3 +244,4 @@ Before enforcing this policy, verify:
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.0 | 2025-12-10 | Initial template documentation |
+| 1.1 | 2026-11-30 | Admin roles are now excluded, in line with the other Internal policies. No admin policy requires app protection at present |

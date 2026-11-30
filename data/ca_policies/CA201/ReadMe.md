@@ -29,11 +29,12 @@ This is a "catch-all" policy that blocks access from any device platform not exp
 ## Policy Conditions
 
 ### Users
-- **Scope**: All Users
+- **Scope**: All Users (internal users only, after the exclusions below)
 - **Exclusions**: 
   - `EID-SEC-U-A-CAP-CA201-Exclude` (if unsupported platform legitimate use case)
   - Break-glass admin groups
   - Guests/external users (by design)
+  - Privileged admin roles (15 built-in admin role IDs, the same set as other Internal policies). Admins are covered by the same block in CA106
 
 ### Applications
 - **Scope**: All Applications
@@ -178,6 +179,8 @@ Before enforcing this policy, verify:
 | Policy ID | Relationship | Purpose |
 |-----------|--------------|---------|
 | CA200 | Sibling | Requires app protection on mobile |
+| CA106 | Counterpart | Blocks unsupported device platforms for admins |
+| CA306 | Counterpart | Blocks unsupported device platforms for guests |
 | CA203-CA208 | Sibling | Device controls for internal users |
 
 ---
@@ -216,3 +219,4 @@ Before enforcing this policy, verify:
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.0 | 2025-12-10 | Initial template documentation |
+| 1.1 | 2026-11-30 | Admin roles are now excluded, in line with the other Internal policies. Admins are covered by the same block in CA106 |
