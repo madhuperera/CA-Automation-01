@@ -272,6 +272,21 @@ a.pchip.dim { opacity: 0.28; }
 .plink b { color: var(--text); font-size: 12.5px; }
 .plink .sym { font-size: 18px; line-height: 1.1; color: var(--accent); }
 .plink.on { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.pgap { width: 128px; }
+.pcell-box { border: 1px solid var(--border); border-left: 4px solid var(--cat); border-radius: 8px; padding: 7px 9px; background: var(--bg); }
+.band { font-size: 12.5px; font-weight: 600; margin: 10px 0 5px; }
+.lanes { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 12px; align-items: stretch; }
+.lane-main { min-width: 0; }
+.lane-bg {
+  border: 1px solid var(--border); border-top: 6px solid var(--cat); border-radius: 10px;
+  background: var(--surface); padding: 10px 12px 12px;
+}
+.lane-bg.off { opacity: 0.55; }
+.lane-bg h4 { margin: 0; font-size: 15px; }
+.lane-bg .range { color: var(--muted); font-size: 12px; margin: 1px 0 6px; }
+.lane-bg .scope { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+.lane-bg .inscope { font-size: 12.5px; font-weight: 600; margin: 8px 0 0; }
+.fbody .kv > .k { font-size: 12px; }
 .outcomes { display: flex; flex-wrap: wrap; gap: 8px; }
 .outcomes .stat { min-width: 120px; background: var(--bg); }
 
@@ -338,6 +353,8 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
 @media screen and (max-width: 900px) {
   .pgrid { grid-template-columns: minmax(0, 1fr); }
   .plink { width: auto; flex-direction: row; gap: 8px; }
+  .pgap { display: none; }
+  .lanes { grid-template-columns: minmax(0, 1fr); }
   .fbar { clip-path: none; border-radius: 8px 8px 0 0; padding: 8px 12px; }
   .fbar, .fbody { width: 100%; }
   .picker.sticky { position: static; }
@@ -395,6 +412,9 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
   #design-tenant.empty-tenant { display: none; }
   .pgrid { gap: 5px; }
   .plink { width: 84px; font-size: 10px; padding: 4px; }
+  .pgap { width: 84px; }
+  .lanes { grid-template-columns: minmax(0, 1fr) 132px; gap: 8px; }
+  .pcell-box { page-break-inside: avoid; }
   .pcol { padding: 6px 7px 7px; }
   a.pchip { font-size: 10px; padding: 1px 4px; }
   a { color: inherit; text-decoration: none; }
@@ -529,7 +549,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
 
     <section id="design-funnel" class="break">
       <h2>Policy funnel</h2>
-      <p class="section-note">A sign-in passes through the stages from top to bottom. Choose a persona in the bar above to see which policies have it in scope; the other policies are dimmed. Select a policy to see its detail.</p>
+      <p class="section-note">A sign-in passes through the stages from top to bottom. Break-glass accounts take their own lane beside the funnel. Under each persona, the policies are split into those that always apply and those that apply only in a given situation. Choose a persona in the bar above to see which policies have it in scope; the others are dimmed. Select a policy to see its detail.</p>
       <p class="print-only" id="persona-print"></p>
       <div class="funnel" id="funnel"></div>
       <div class="legend">
@@ -547,7 +567,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
 
     <section id="design-coverage" class="break">
       <h2>Control coverage</h2>
-      <p class="section-note">Which policies deliver each control to each persona. An empty cell means no policy in the selected tier applies that control to that persona.</p>
+      <p class="section-note">Which policies deliver each control to each persona. An empty cell means no policy in the selected tier applies that control to that persona. MFA is delivered either by the Require MFA control or by an authentication strength, so read those two rows together.</p>
       <div class="table-scroll"><table class="ref coverage"><thead id="coverage-head"></thead><tbody id="coverage-body"></tbody></table></div>
     </section>
 
@@ -1019,7 +1039,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
       var inCat = shown.filter(function (p) { return p.category === cat; });
       if (!inCat.length) { return; }
       body.appendChild(h("tr", { class: "group cat-" + slug(cat) },
-        h("td", { colspan: "7" }, cat, h("span", { class: "range", text: (CATEGORY_RANGE[cat] || "") + " · " + inCat.length + (inCat.length === 1 ? " policy" : " policies") }))));
+        h("td", { colspan: "7" }, cat, h("span", { class: "range", text: (CATEGORY_RANGE[cat] ? "reserved range " + CATEGORY_RANGE[cat] : "") + " · " + inCat.length + (inCat.length === 1 ? " policy" : " policies") }))));
       inCat.forEach(function (p, index) {
         var row = policyRow(p);
         if (index % 2 === 1) { row.classList.add("alt"); }
@@ -1171,6 +1191,16 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     if (!list.length) { return h("span", { class: "muted", text: "No policies in this tier" }); }
     return h("div", { class: "pchips" }, list.map(function (p) { return pchip(p, !applies(p)); }));
   }
+  // Describes the policies actually in a list: "CA151, CA152", or "CA200 to CA222" when the numbers run
+  // without a gap. CATEGORY_RANGE is the range reserved for a category and is only shown labelled as such.
+  function policySpan(list) {
+    if (!list.length) { return "No policies in this tier"; }
+    var ids = list.map(function (p) { return p.id; }).sort();
+    var nums = ids.map(function (id) { return parseInt(id.replace(/\D/g, ""), 10); });
+    var contiguous = nums.every(function (n, i) { return i === 0 || n === nums[i - 1] + 1; });
+    if (ids.length <= 3 || !contiguous) { return ids.length <= 6 ? ids.join(", ") : ids[0] + " to " + ids[ids.length - 1] + ", not every number in between"; }
+    return ids[0] + " to " + ids[ids.length - 1];
+  }
   function countText(list) {
     var n = list.filter(applies).length;
     return currentPersona() ? n + " of " + list.length + " in scope" : list.length + (list.length === 1 ? " policy" : " policies");
@@ -1203,59 +1233,133 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     var n = list.filter(applies).length;
     return h("div", { class: "pcol cat-" + slug(category) + (currentPersona() && !n ? " off" : "") },
       h("h4", { text: category }),
-      h("div", { class: "range", text: CATEGORY_RANGE[category] || "" }),
+      h("div", { class: "range", text: policySpan(list) }),
       h("p", { class: "scope", text: scopeText }),
-      chipRow(list),
       h("div", { class: "inscope", text: countText(list) }));
   }
   function link(symbol, title, text, on) {
     return h("div", { class: "plink" + (on ? " on" : "") }, h("span", { class: "sym", text: symbol }), h("b", { text: title }), h("span", { text: text }));
   }
 
+  // The kinds of condition a policy can depend on. A policy with none of them always applies
+  // to the personas it has in scope. A policy can have more than one kind and is then shown under each.
+  var CONDITION_KINDS = [
+    { key: "app", text: "signing in to a specific application or performing a specific action" },
+    { key: "device", text: "the device platform or device state matches" },
+    { key: "location", text: "the sign-in location matches" },
+    { key: "risk", text: "sign-in risk or user risk is detected" },
+    { key: "client", text: "a legacy client or a special sign-in flow is used" }
+  ];
+  function conditionKinds(p) {
+    var L = p.view.lists, kinds = [];
+    if (L.actions.length || L.contexts.length || L.apps.indexOf("All") === -1) { kinds.push("app"); }
+    if (L.inclPlat.length || L.exclPlat.length || L.filter) { kinds.push("device"); }
+    if (L.exclLoc.length || L.inclLoc.some(function (l) { return l !== "All"; })) { kinds.push("location"); }
+    if (L.signIn.length || L.userRisk.length) { kinds.push("risk"); }
+    if ((L.clients.length && L.clients.indexOf("all") === -1) || L.flows.length) { kinds.push("client"); }
+    return kinds;
+  }
+  function always(list) { return list.filter(function (p) { return !conditionKinds(p).length; }); }
+  function ofKind(list, kind) { return list.filter(function (p) { return conditionKinds(p).indexOf(kind) !== -1; }); }
+  function chipsOrNone(list) {
+    return list.length ? h("div", { class: "pchips" }, list.map(function (p) { return pchip(p, !applies(p)); })) : h("span", { class: "muted", text: "None" });
+  }
+  // Compact "always / only when" breakdown for a single group of policies (Global, break-glass).
+  function breakdown(list) {
+    var rows = [h("div", { class: "kv" }, h("div", { class: "k", text: "Always applies" }), chipsOrNone(always(list)))];
+    CONDITION_KINDS.forEach(function (kind) {
+      var some = ofKind(list, kind.key);
+      if (some.length) { rows.push(h("div", { class: "kv" }, h("div", { class: "k", text: "Only when " + kind.text }), chipsOrNone(some))); }
+    });
+    return h("div", {}, rows);
+  }
+  // One row of the persona grid: a cell under each persona column, aligned with the persona headers.
+  function personaRow(columns, pick) {
+    var cells = [];
+    columns.forEach(function (col, i) {
+      if (i) { cells.push(h("div", { class: "pgap" })); }
+      cells.push(h("div", { class: "pcell-box cat-" + slug(col.category) }, chipsOrNone(pick(col.list))));
+    });
+    return h("div", { class: "pgrid" }, cells);
+  }
+
   function renderFunnel() {
     var all = designPolicies();
     var persona = currentPersona();
     function cat(name) { return all.filter(function (p) { return p.category === name; }); }
-    var bg = cat("Break-glass"), global = cat("Global"), admins = cat("Admins"), internals = cat("Internals"), guests = cat("Guests & External");
+    var bg = cat("Break-glass"), global = cat("Global");
+    var columns = [
+      { category: "Internals", list: cat("Internals"), scope: "All users, except guest types and the listed admin roles." },
+      { category: "Admins", list: cat("Admins"), scope: "Accounts with one of the listed admin roles active." },
+      { category: "Guests & External", list: cat("Guests & External"), scope: "Accounts selected by guest or external user type." }
+    ];
     var known = ["Break-glass", "Global", "Admins", "Internals", "Guests & External"];
     var others = all.filter(function (p) { return known.indexOf(p.category) === -1; });
     var nonBg = all.filter(function (p) { return p.category !== "Break-glass"; });
     var excludingBg = nonBg.filter(function (p) { return BG_GROUPS.every(function (g) { return p.view.lists.exclGroups.indexOf(g) !== -1; }); }).length;
+    var personaPolicies = [].concat.apply([], columns.map(function (c) { return c.list; }));
     var host = document.getElementById("funnel");
     host.textContent = "";
-    function arrow() { host.appendChild(h("div", { class: "farrow", "aria-hidden": "true", text: "▼" })); }
+    function arrow(into) { into.appendChild(h("div", { class: "farrow", "aria-hidden": "true", text: "▼" })); }
 
     host.appendChild(stage(1, "Every sign-in", all.length + " policies in " + (designState.tier === "core" ? "Core mode" : "the full set"), "100%",
       h("p", { text: "A user signs in to an application. Every policy whose assignments match the sign-in is evaluated. All of them must be satisfied, and a block in any one of them wins." })));
-    arrow();
-    host.appendChild(stage(2, "Break-glass carve-out", countText(bg), "90%", [
-      h("p", { text: "Emergency access accounts leave the funnel here. The break-glass groups are excluded from " + excludingBg + " of the " + nonBg.length + " other policies, and each account is covered by a policy of its own." }),
-      chipRow(bg)]));
-    arrow();
-    host.appendChild(stage(3, "Global baseline", countText(global), "80%", [
-      h("p", { text: "Applies to everyone who is left: internal users, admins and guests alike." }),
-      chipRow(global)]));
-    arrow();
+    arrow(host);
+
+    // Two lanes from here down: the main funnel, and break-glass on its own beside it.
+    var main = h("div", { class: "lane-main" });
+    main.appendChild(stage(2, "Global baseline", countText(global), "100%", [
+      h("p", { text: "Applies to internal users, admins and guests alike. Break-glass accounts are excluded and take their own lane." }),
+      breakdown(global)]));
+    arrow(main);
+
     var handover = !!persona && !persona.guest && persona.role && persona.key !== "bg";
     var stack = !!persona && !!persona.guest && persona.role;
-    host.appendChild(stage(4, "Persona", "who is signing in decides the next set", "70%",
+    main.appendChild(stage(3, "Persona", "who is signing in decides the next set", "96%",
       h("div", { class: "pgrid" },
-        personaColumn("Internals", "All users, except guest types and the listed admin roles.", internals),
+        personaColumn(columns[0].category, columns[0].scope, columns[0].list),
         link("⇄", "Handover", "An internal user moves to the admin policies when a listed role is activated.", handover),
-        personaColumn("Admins", "Accounts with one of the listed admin roles active.", admins),
+        personaColumn(columns[1].category, columns[1].scope, columns[1].list),
         link("+", "Stack", "A guest with a listed admin role gets the guest and the admin policies together.", stack),
-        personaColumn("Guests & External", "Accounts selected by guest or external user type.", guests)), true));
+        personaColumn(columns[2].category, columns[2].scope, columns[2].list)), true));
+    arrow(main);
+
+    main.appendChild(stage(4, "Always applies", countText(always(personaPolicies)), "92%", [
+      h("p", { text: "Policies with no conditions. They apply to the persona on every sign-in, whatever the application, device, location or risk." }),
+      personaRow(columns, always)], true));
+    arrow(main);
+
+    var conditional = personaPolicies.filter(function (p) { return conditionKinds(p).length; });
+    var bands = [h("p", { text: "Policies that depend on the situation. Each applies to the persona only when its condition is met. A policy with more than one kind of condition is shown under each." })];
+    CONDITION_KINDS.forEach(function (kind) {
+      if (!ofKind(personaPolicies, kind.key).length) { return; }
+      bands.push(h("div", { class: "band", text: "Only when " + kind.text }));
+      bands.push(personaRow(columns, function (list) { return ofKind(list, kind.key); }));
+    });
+    main.appendChild(stage(5, "Applies only when", countText(conditional), "88%", bands, true));
     if (others.length) {
-      arrow();
-      host.appendChild(stage("", "Other policies", countText(others), "70%", chipRow(others)));
+      arrow(main);
+      main.appendChild(stage("", "Other policies", countText(others), "88%", breakdown(others)));
     }
-    arrow();
+
+    var bgInScope = bg.filter(applies).length;
+    var lane = h("div", { class: "lane-bg cat-break-glass" + (persona && !bgInScope ? " off" : "") },
+      h("h4", { text: "Break-glass" }),
+      h("div", { class: "range", text: policySpan(bg) }),
+      h("p", { class: "scope", text: "Emergency access accounts sit on their own for the whole funnel." }),
+      h("p", { class: "scope", text: "The break-glass groups are excluded from " + excludingBg + " of the " + nonBg.length + " other policies, including the Global baseline. Each account is covered only by a policy of its own." }),
+      breakdown(bg),
+      h("div", { class: "inscope", text: countText(bg) }));
+
+    host.appendChild(h("div", { class: "lanes" }, main, lane));
+    arrow(host);
+
     var scoped = all.filter(applies);
     function count(kind) { return scoped.filter(function (p) { return outcome(p) === kind; }).length; }
     function stat(n, text) { return h("div", { class: "stat" }, h("b", { text: String(n) }), h("span", { text: text })); }
-    host.appendChild(stage(5, "Conditions and outcome", (persona ? scoped.length + " policies in scope for this persona" : scoped.length + " policies"), "60%", [
-      h("p", { text: "Each policy in scope then checks its own conditions: the application, device, location, client and risk. If they match, its control is enforced." }),
-      h("div", { class: "outcomes" }, stat(count("block"), "can block"), stat(count("grant"), "grant with a requirement"), stat(count("session"), "session control only"))], true));
+    host.appendChild(stage(6, "Outcome", (persona ? scoped.length + " policies in scope for this persona" : scoped.length + " policies"), "70%", [
+      h("p", { text: "Every policy that applies enforces its control. A block wins; otherwise every requirement must be met." }),
+      h("div", { class: "outcomes" }, stat(count("block"), "can block"), stat(count("grant"), "grant with a requirement"), stat(count("session"), "session control only"))]));
 
     var note = document.getElementById("persona-note");
     note.textContent = "";
@@ -1274,7 +1378,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     CATEGORY_ORDER.forEach(function (category) {
       var list = all.filter(function (p) { return p.category === category; });
       if (!list.length) { return; }
-      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: String(PERSONAS.length + 1) }, category, h("span", { class: "range", text: CATEGORY_RANGE[category] || "" }))));
+      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: String(PERSONAS.length + 1) }, category, h("span", { class: "range", text: policySpan(list) }))));
       list.forEach(function (p) {
         body.appendChild(h("tr", {}, h("td", {}, pchip(p, false), " ", h("span", { text: p.title })), PERSONAS.map(function (x) {
           var yes = inScope(p, x);
@@ -1328,7 +1432,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
     CATEGORY_ORDER.forEach(function (category) {
       var rows = list.filter(function (p) { return p.category === category; });
       if (!rows.length) { return; }
-      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: "7" }, category, h("span", { class: "range", text: CATEGORY_RANGE[category] || "" }))));
+      body.appendChild(h("tr", { class: "group cat-" + slug(category) }, h("td", { colspan: "7" }, category, h("span", { class: "range", text: policySpan(rows) }))));
       rows.forEach(function (p) {
         var who = h("div", {}, tags(p.view.who));
         if (p.view.whoExcl.length) { who.appendChild(h("div", { class: "kv" }, h("div", { class: "k", text: "Except" }), tags(p.view.whoExcl))); }
