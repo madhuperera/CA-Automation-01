@@ -5,11 +5,64 @@
     # the design checks and the policy register) is generated from the policy scripts.
     # Only the text that cannot be derived from code lives here.
     #
-    # Position: "Before" places a section above the funnel, "After" places it below the design checks.
+    # Position: "Summary" places a section in the plain-language summary at the top.
+    #           "Notice"  is shown as a highlighted notice under the summary.
+    #           "Before"  places a section in the design model, above the funnel.
+    #           "After"   places a section in the design notes, below the rollout view.
+    # The summary names policy numbers so each statement can be checked against the catalogue.
+    # Review it whenever a policy it names is added, changed or moved between tiers.
     # Body:     one string per paragraph. A string that starts with "- " is a bullet.
     #           Text between backticks is shown as code.
     # After editing, run scripts/build_policy_catalogue.ps1 and commit the regenerated docs/index.html.
     Sections = @(
+        @{
+            Id       = "summary-what"
+            Title    = "What this design does"
+            Position = "Summary"
+            Body     = @(
+                "Conditional Access decides, at every sign-in, whether a person may reach an application and what they must prove first. This design is a ready-made set of those rules for a Microsoft 365 tenant."
+                "- It stops sign-ins that should never succeed: legacy protocols that cannot perform MFA, device code sign-in, unsupported device types, and sign-ins from outside the countries the organisation works in."
+                "- It makes every person prove who they are with multifactor authentication, and asks for more from accounts that can do more damage."
+                "- It treats administrators, staff, guests, service providers and emergency accounts differently, because the risk is different for each."
+                "- It keeps two emergency accounts outside the normal rules, so the organisation can always get back in."
+            )
+        }
+        @{
+            Id       = "summary-notice"
+            Title    = "What people will notice"
+            Position = "Summary"
+            Body     = @(
+                "Once the policies are switched on:"
+                "- Staff are asked for MFA when they sign in (CA206). Older mail clients that use legacy protocols stop working (CA205). Sign-ins from an unsupported device type (CA201) or from outside the trusted countries (CA218) are blocked."
+                "- Administrators are asked for MFA (CA102), are asked to sign in again more often (CA104), and cannot use legacy protocols (CA105)."
+                "- Guests are asked for MFA (CA302) and are blocked outside the trusted countries (CA301)."
+                "- Service provider users are asked for MFA (CA304) and are blocked outside the trusted countries (CA303)."
+                "- Emergency accounts are not affected by any of the above. Each must use the strong sign-in method set for it (CA151, CA152)."
+                "The Advanced tier adds further requirements, such as managed or compliant devices, phishing-resistant MFA, shorter sessions on unmanaged devices, and responses to risky sign-ins. The sign-in simulator on this page shows the effect for a specific situation."
+            )
+        }
+        @{
+            Id       = "summary-needs"
+            Title    = "What it needs"
+            Position = "Summary"
+            Body     = @(
+                "- Microsoft Entra ID P1 for every user the policies apply to. Conditional Access is a P1 feature."
+                "- Microsoft Entra ID P2 for the risk-based policies. The deployment skips those policies in a tenant without P2."
+                "- Microsoft Intune for the policies that require a compliant device or an app protection policy."
+                "- Two emergency access accounts, set up before any policy is switched on."
+                "The rollout view on this page lists the prerequisites of each policy."
+            )
+        }
+        @{
+            Id       = "notice"
+            Title    = "Before relying on this page"
+            Position = "Notice"
+            Body     = @(
+                "- This page describes the baseline policy set held in the repository. It does not show the state of any tenant."
+                "- Every policy is created in report-only mode. A policy must be reviewed against the tenant's own sign-in logs before it is switched on."
+                "- The persona views and the sign-in simulator are illustrations built from the policy definitions. They do not replace the What If tool in the Microsoft Entra admin center, which evaluates a real tenant."
+            )
+        }
         @{
             Id       = "purpose"
             Title    = "Purpose"

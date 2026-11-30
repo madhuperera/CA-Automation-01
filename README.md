@@ -526,15 +526,23 @@ Deploy-CAPolicy -DisplayName $DisplayName -Params $Params
 
 A browsable version of this catalogue is published at **[sonitlo.icu/CA-Automation-01](https://sonitlo.icu/CA-Automation-01/)**. It lists every policy with its users, target resources, conditions, and controls, and can be filtered by category, tier, control, and condition.
 
-The page has a second tab, **[Design](https://sonitlo.icu/CA-Automation-01/#design)**, which shows how the policies work together and is laid out so it can be printed to PDF as the basis of a Solution Design:
+The page has a second tab, **[Design](https://sonitlo.icu/CA-Automation-01/#design)**, which shows how the policies work together. It is laid out as a document and can be printed to PDF as the basis of a Solution Design, with a cover page, contents, numbered sections and a version stamp.
 
-- A policy funnel: every sign-in, the break-glass carve-out, the Global baseline, the persona split, and the outcome
-- A persona selector that highlights the policies in scope for an internal user, an internal user with an active admin role, a guest, a guest with an admin role, a service provider user, or a break-glass account
-- An applicability matrix of every policy against every persona
-- Design checks that test each rule of the model against the policy scripts and list the exceptions
-- A policy register with the design intent of each policy
+| Section | What it shows |
+|---|---|
+| Summary | A plain-language account of what the design does, what people will notice, and what it needs |
+| Policy funnel | Every sign-in, the break-glass carve-out, the Global baseline, the persona split, and the outcome |
+| Sign-in simulator | Describe a sign-in (who, which application, device, location, risk) and see which policies act on it and the result |
+| Control coverage | Which policies deliver each control to each persona |
+| Applicability matrix | Every policy against every persona |
+| Design checks | Each rule of the model tested against the policy scripts, with the exceptions listed |
+| Rollout and prerequisites | Core and Advanced as two phases, with what each policy needs beyond Entra ID P1 |
+| Tenant deployment status | Load a `CA-Deployment_*.csv` report to see what the last run did. The file is read in the browser only and is never uploaded |
+| Policy register | Each policy with its design intent, scope, conditions and controls |
 
-The funnel, matrix, checks and register are derived from the policy scripts. The explanatory text on the Design tab is kept in [`data/design/design.psd1`](data/design/design.psd1).
+A "View as" bar selects a persona and a tier for the whole tab, and "Copy a link to this view" gives an address that opens the tab in the same state. Selecting a policy anywhere on the tab opens its detail in a side panel.
+
+Everything except the explanatory text is derived from the policy scripts. The text is kept in [`data/design/design.psd1`](data/design/design.psd1). The summary there names policy numbers, so review it when one of those policies changes.
 
 The same page is stored in the repository as [`docs/index.html`](docs/index.html) and can be opened in a browser after cloning.
 
