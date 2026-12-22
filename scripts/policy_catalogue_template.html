@@ -82,7 +82,7 @@ body {
   font: 14px/1.45 var(--font-body);
 }
 .wrap { max-width: 1500px; margin: 0 auto; padding: 0 16px; }
-header.top { padding: 28px 0 8px; }
+header.top { padding: 28px 0 0; }
 .title-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; }
 button.theme-toggle {
   font: inherit; font-size: 13px; cursor: pointer; color: var(--text); white-space: nowrap;
@@ -107,7 +107,12 @@ code {
 .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
 .stat span { color: var(--muted); font-size: 12px; }
 
-nav.jump { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; font-size: 13px; }
+nav.jump {
+  display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 9px 16px; font-size: 13px;
+  background: var(--accent-soft); border-radius: 0 0 10px 10px;
+}
+nav.jump a { font-weight: 600; text-decoration: none; }
+nav.jump a:hover { text-decoration: underline; }
 
 .filters {
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
@@ -529,6 +534,7 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
       <ol id="toc-print"></ol>
     </div>
 
+    <nav class="jump screen-only" id="toc-screen" aria-label="On this tab"></nav>
     <div class="picker sticky" id="view-bar">
       <div class="filter-row"><div class="label">View as</div><div class="chips" id="pick-persona"></div></div>
       <div class="filter-row"><div class="label">Tier</div><div class="chips" id="pick-tier"></div></div>
@@ -538,7 +544,6 @@ table.rollout td:first-child, table.tenant td:first-child, table.coverage td:fir
         <span class="copied" id="copied" aria-live="polite"></span>
       </div>
     </div>
-    <nav class="jump screen-only" id="toc-screen" aria-label="On this tab"></nav>
     <p class="doc-meta" id="doc-meta"></p>
 
     <section id="design-summary">
